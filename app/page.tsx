@@ -8,21 +8,20 @@ export default async function Home() {
   ]);
 
   return (
-    <main>
+    <main className="home-editorial">
       <section className="home-hero">
-        <div className="pattern pattern-left" aria-hidden="true" />
         <div className="shell hero-grid">
-          <div className="hero-copy reveal">
-            <p className="hero-kicker">Agricultural training that goes beyond the classroom</p>
-            <h1>Learn the skill.<br /><em>Grow the future.</em></h1>
-            <p className="hero-intro">We help young people, farmers and communities turn agricultural learning into something useful: food on the table, a stronger farm or a business of their own.</p>
+          <div className="hero-copy">
+            <p className="hero-kicker">Richards Bay · KwaZulu-Natal</p>
+            <h1>Learn to farm.<br />Build a livelihood.</h1>
+            <p className="hero-intro">Practical agricultural training, enterprise development and mentorship for young people, farmers and communities.</p>
             <div className="button-row">
               <Link href="/programmes" className="button">Explore our programmes <span>→</span></Link>
-              <Link href="/contact#enquiry" className="button button-outline">Talk to our team <span>↗</span></Link>
+              <Link href="/contact#enquiry" className="hero-contact">Talk to our team <span>↗</span></Link>
             </div>
           </div>
-          <div className="hero-visual reveal-late">
-            <img src="/images/hero-agriculture.webp" alt="Agricultural trainees learning practical crop production with a mentor" />
+          <div className="hero-visual">
+            <img src="/images/hero-agriculture.webp" alt="Agricultural trainees learning practical crop production with a mentor" fetchPriority="high" />
             <p className="hero-caption"><span>Our approach</span> Learn by doing, build a plan, then keep moving with mentorship.</p>
           </div>
         </div>
@@ -51,14 +50,14 @@ export default async function Home() {
 
       <section className="section intro-section">
         <div className="shell split-heading">
-          <div><p className="eyebrow dark"><span />What we do</p><h2>People need more than a certificate.<br /><em>They need a way forward.</em></h2></div>
+          <div><p className="eyebrow dark"><span />What we do</p><h2>People need more than a certificate. They need a way forward.</h2></div>
           <div><p>That is why our work does not stop when a class ends. We connect learning to production, business habits, mentorship and the practical next steps that help people keep going.</p><Link href="/about" className="text-link">Get to know Makabongwe <span>→</span></Link></div>
         </div>
       </section>
 
       <section className="section services-preview">
         <div className="shell">
-          <div className="section-heading"><div><p className="eyebrow dark"><span />Our service pillars</p><h2>Built for real agricultural outcomes.</h2></div><Link href="/services" className="button button-dark">View all services <span>→</span></Link></div>
+          <div className="section-heading"><div><p className="eyebrow dark"><span />Our service pillars</p><h2>Training that leads to practical outcomes.</h2></div><Link href="/services" className="button button-dark">View all services <span>→</span></Link></div>
           <div className="service-grid">
             {services.map((service) => (
               <Link className="service-card" href="/services" key={service.number}>
@@ -70,7 +69,7 @@ export default async function Home() {
       </section>
 
       <section className="feature-band">
-        <div className="feature-image"><img src="/images/poultry-programme.webp" alt="Emerging poultry farmer working with a healthy flock" /></div>
+        <div className="feature-image"><img src="/images/poultry-programme.webp" alt="Emerging poultry farmer working with a healthy flock" loading="lazy" /></div>
         <div className="feature-copy">
           <p className="eyebrow"><span />Flagship programme</p>
           <h2>Azibuye Emasisweni</h2>
@@ -83,13 +82,12 @@ export default async function Home() {
 
       <section className="section journey-section">
         <div className="shell">
-          <div className="split-heading"><div><p className="eyebrow dark"><span />How we deliver</p><h2>One accountable journey.<br /><em>Seven connected stages.</em></h2></div><p>Every engagement is shaped around the client, the beneficiary and the outcome—not a one-size-fits-all classroom schedule.</p></div>
+          <div className="split-heading"><div><p className="eyebrow dark"><span />How we deliver</p><h2>Seven stages, from planning to progress.</h2></div><p>Every engagement is shaped around the client, the beneficiary and the outcome—not a one-size-fits-all classroom schedule.</p></div>
           <div className="journey-grid">{deliverySteps.map(([title, text], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
         </div>
       </section>
 
       <section className="partner-cta">
-        <div className="pattern pattern-right" aria-hidden="true" />
         <div className="shell partner-cta-grid">
           <div><p className="eyebrow"><span />Work with Makabongwe</p><h2>Let&apos;s build practical agricultural opportunity together.</h2></div>
           <div><p>We welcome municipalities, government departments, companies, CSI programmes, schools, NGOs, churches, cooperatives and development partners.</p><div className="button-row"><Link href="/contact#enquiry" className="button">Request a proposal <span>↗</span></Link><a className="button button-outline" href="tel:+27812148384">Call 081 214 8384</a></div></div>
