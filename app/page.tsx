@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { getDeliverySteps, getServices } from "./lib/cms";
+import { getAccreditedQualifications, getDeliverySteps, getServices } from "./lib/cms";
 
 export default async function Home() {
-  const [deliverySteps, services] = await Promise.all([
+  const [deliverySteps, services, qualifications] = await Promise.all([
     getDeliverySteps(),
     getServices(),
+    getAccreditedQualifications(),
   ]);
 
   return (
@@ -14,10 +15,10 @@ export default async function Home() {
           <div className="hero-copy">
             <p className="hero-kicker">Richards Bay · KwaZulu-Natal</p>
             <h1>Learn to farm.<br />Build a livelihood.</h1>
-            <p className="hero-intro">Practical agricultural training, enterprise development and mentorship for young people, farmers and communities.</p>
+            <p className="hero-intro">Hands-on agricultural training in Richards Bay, from national certificates to enterprise programmes with practical mentorship.</p>
             <div className="button-row">
-              <Link href="/programmes" className="button">Explore our programmes <span>→</span></Link>
-              <Link href="/contact#enquiry" className="hero-contact">Talk to our team <span>↗</span></Link>
+              <Link href="#find-training" className="button">Find a programme <span aria-hidden="true">→</span></Link>
+              <Link href="/contact#enquiry" className="hero-contact">Training for your organisation <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
           <div className="hero-visual">
@@ -48,10 +49,28 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section intro-section">
-        <div className="shell split-heading">
-          <div><p className="eyebrow dark"><span />What we do</p><h2>People need more than a certificate. They need a way forward.</h2></div>
-          <div><p>That is why our work does not stop when a class ends. We connect learning to production, business habits, mentorship and the practical next steps that help people keep going.</p><Link href="/about" className="text-link">Get to know Makabongwe <span>→</span></Link></div>
+      <section className="section home-training" id="find-training" aria-labelledby="find-training-title">
+        <div className="shell">
+          <div className="home-training-head">
+            <div>
+              <p className="eyebrow dark"><span />Find your training</p>
+              <h2 id="find-training-title">What do you want to learn?</h2>
+            </div>
+            <p>Start with a recognised qualification or explore shorter, hands-on training. Intake dates, requirements and funding are confirmed per programme.</p>
+          </div>
+          <ul className="home-training-list">
+            {qualifications.map(({code, title, nqf, duration}) => (
+              <li key={code}>
+                <div><small>National certificate · SAQA {code}</small><h3>{title.replace(/^National Certificate:\s*/i, "")}</h3></div>
+                <span>{nqf} · {duration}</span>
+                <Link href={`/enrol?course=${encodeURIComponent(code)}`} aria-label={`Enrol: ${title}, ${nqf}, SAQA ${code}`}>Enrol <span aria-hidden="true">↗</span></Link>
+              </li>
+            ))}
+          </ul>
+          <div className="home-training-more">
+            <Link href="/programmes" className="text-link">See all programmes <span aria-hidden="true">→</span></Link>
+            <Link href="/agriseta" className="text-link">Check our accreditation <span aria-hidden="true">→</span></Link>
+          </div>
         </div>
       </section>
 

@@ -677,3 +677,24 @@ main:has(.home-hero) :is(a,button,input,select,textarea):focus-visible{
  .home-editorial .feature-image { min-height:320px; }
  .home-editorial .feature-copy { padding:42px 20px; }
 }
+
+/* Homepage: one clear learner path, with organisation enquiries kept separate. */
+.home-editorial .home-training { scroll-margin-top: 120px; background: #f6f5ed; color: #152a1d; }
+.home-training-head { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 6vw, 110px); align-items: end; margin-bottom: clamp(28px, 5vw, 62px); }
+.home-training-head h2 { margin: 0; color: #102319; font-size: clamp(36px, 6vw, 77px); line-height: .98; letter-spacing: -.055em; }
+.home-training-head > p { margin: 0; color: #3d5144; font-size: clamp(16px, 1.6vw, 19px); max-width: 43ch; }
+.home-training-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #a8b3a6; }
+.home-training-list li { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,.8fr) auto; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid #a8b3a6; }
+.home-training-list small { display: block; margin-bottom: 4px; color: #43584b; }
+.home-training-list h3 { margin: 0; color: #102319; font-size: clamp(21px, 2.5vw, 31px); line-height: 1.16; letter-spacing: -.035em; }
+.home-training-list li > span { color: #3d5144; }
+.home-training-list a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 94px; min-height: 44px; padding-inline: 12px; border: 1px solid #294738; color: #152a1d; font-weight: 700; text-decoration: none; }
+.home-training-list a:hover { background: #142c20; color: #fff; }
+.home-training-more { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 24px; }
+@media(max-width:650px) {
+ .home-training-head { grid-template-columns: 1fr; }
+ .home-training-list li { grid-template-columns: minmax(0,1fr) auto; gap: 5px 12px; }
+ .home-training-list li > span { grid-column: 1; grid-row: 2; font-size: 14px; }
+ .home-training-list a { grid-column: 2; grid-row: 1 / 3; min-width: 72px; }
+ .home-editorial .hero-contact { padding-inline: 0; text-align: left; }
+}
