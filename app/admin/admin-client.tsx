@@ -1,5 +1,7 @@
 "use client";
 
+import { AdminRequestError, readAdminJson as parse, readAdminSession } from "../lib/admin-client-session";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -39,16 +41,10 @@ const blank: Draft = {
   sort_order: 10, is_published: false, is_available: false,
 };
 
-async function parse(response: Response) {
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "Request failed.");
-  return result;
-}
-
-
 export default function AdminClient() {
   const [authenticated, setAuthenticated] = useState(false);
-  const [configured, setConfigured] = useState(true);
+  const [configured, setConfigured] = useState<boolean | null>(null);
+  const [sessionRetry, setSessionRetry] = useState(0);
   const [checking, setChecking] = useState(true);
   const [password, setPassword] = useState("");
   const [active, setActive] = useState<Tab>("overview");
@@ -60,37 +56,57 @@ export default function AdminClient() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  const clearSession = useCallback(() => {
+    setAuthenticated(false); setData(null); setLastChecked(null); setDraft(null);
+    setPassword(""); setFilter(""); setMessage(""); setActive("overview");
+  }, []);
+  const handleProgrammeError = useCallback((cause: unknown) => {
+    if (cause instanceof AdminRequestError && cause.status === 401) {
+      clearSession();
+      setError("Your session ended. Sign in again to continue.");
+      return;
+    }
+    setError(cause instanceof Error ? cause.message : "Programme data could not be refreshed.");
+  }, [clearSession]);
   const reload = useCallback(async () => {
-    const latest = await parse(await fetch("/api/admin/programmes", {cache:"no-store", credentials:"same-origin"})) as Data;
+    const latest = await parse(await fetch("/api/admin/programmes", {cache:"no-store", credentials:"same-origin"})) as unknown as Data;
     setData(latest);
     setLastChecked(new Date());
     return latest;
   }, []);
   useEffect(() => {
     let live = true;
+    const controller = new AbortController();
+    const options: RequestInit = {cache: "no-store", credentials: "same-origin", signal: controller.signal};
     (async () => {
       try {
-        const response = await fetch("/api/admin/session", {cache:"no-store", credentials:"same-origin"});
-        const status = await response.json();
+        const status = await readAdminSession(await fetch("/api/admin/session", options));
         if (!live) return;
-        setAuthenticated(status.authenticated === true);
-        setConfigured(status.configured === true);
+        setConfigured(status.configured);
+        setAuthenticated(status.authenticated);
         if (status.authenticated) {
-          const next = await parse(await fetch("/api/admin/programmes", {cache:"no-store", credentials:"same-origin"}));
-          if (live) { setData(next); setLastChecked(new Date()); }
+          try {
+            const next = await parse(await fetch("/api/admin/programmes", options)) as unknown as Data;
+            if (live) { setData(next); setLastChecked(new Date()); }
+          } catch (cause) {
+            if (live) handleProgrammeError(cause);
+          }
         }
-      } catch {
-        if (live) setError("Cannot connect to the local admin server.");
+      } catch (cause) {
+        if (live) {
+          setConfigured(null);
+          setError(cause instanceof Error ? cause.message : "The admin service could not be reached. Try again.");
+        }
       } finally {if (live) setChecking(false);}
     })();
-    return () => {live = false;};
-  }, []);
+    return () => {live = false; controller.abort();};
+  }, [handleProgrammeError, sessionRetry]);
   // Refresh actual programme totals while the admin page is visible.
   useEffect(() => {
     if (!authenticated) return;
     const refresh = () => {
       if (document.visibilityState !== "visible") return;
-      void reload().catch(() => setError("Programme data could not be refreshed."));
+      void reload().catch(handleProgrammeError);
     };
     const timer = window.setInterval(refresh, 60_000);
     document.addEventListener("visibilitychange", refresh);
@@ -100,18 +116,28 @@ export default function AdminClient() {
       document.removeEventListener("visibilitychange", refresh);
       window.removeEventListener("focus", refresh);
     };
-  }, [authenticated, reload]);
+  }, [authenticated, handleProgrammeError, reload]);
   async function login(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setWorking(true); setError("");
+    event.preventDefault();
+    if (configured !== true) return;
+    setWorking(true); setError("");
     try {
       await parse(await fetch("/api/admin/session", {method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({password})}));
-      setAuthenticated(true); setPassword(""); await reload();
-    } catch(e) {setError(e instanceof Error ? e.message : "Sign-in failed.");}
-    finally {setWorking(false);}
+      setAuthenticated(true); setPassword("");
+      try { await reload(); } catch (cause) { handleProgrammeError(cause); }
+    } catch(cause) {
+      setPassword("");
+      setError(cause instanceof Error ? cause.message : "Sign-in failed.");
+    } finally {setWorking(false);}
   }
   async function logout() {
-    await fetch("/api/admin/session", {method:"DELETE", credentials:"same-origin"});
-    setAuthenticated(false); setData(null); setDraft(null); setActive("overview");
+    setWorking(true); setError("");
+    try {
+      await parse(await fetch("/api/admin/session", {method:"DELETE", credentials:"same-origin"}));
+      clearSession();
+    } catch {
+      setError("Sign-out could not be confirmed. Please try again.");
+    } finally {setWorking(false);}
   }
   const filtered = useMemo(() => (data?.programmes || []).filter(p =>
     (p.title + " " + p.department + " " + p.location).toLowerCase().includes(filter.toLowerCase())
@@ -138,7 +164,7 @@ export default function AdminClient() {
       await reload();
       edit(result.programme as Programme);
       setMessage(edited ? "Programme changes saved." : "Programme added successfully.");
-    } catch(e) {setError(e instanceof Error ? e.message : "Programme could not be saved.");}
+    } catch(cause) {handleProgrammeError(cause);}
     finally {setWorking(false);}
   }
   return (
@@ -152,9 +178,10 @@ export default function AdminClient() {
               <p className="mk-eyebrow">ADMINISTRATION ACCESS</p><h2>Welcome back.</h2>
               <label htmlFor="admin-secret">Administrator password</label>
               <input id="admin-secret" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required minLength={8} placeholder="Enter your admin password"/>
-              {!configured && <p className="mk-alert">Admin password has not been configured for this environment.</p>}
+              {configured === false && <p className="mk-alert" role="status">Staff sign-in is not configured for this environment. Ask the workspace owner to complete setup.</p>}
               {error && <p className="mk-alert" role="alert">{error}</p>}
-              <button className="mk-primary" type="submit" disabled={working || !configured}>{working?"Signing in…":"Open dashboard"} <span aria-hidden="true">↗</span></button>
+              <button className="mk-primary" type="submit" disabled={working || configured !== true}>{working?"Signing in…":"Open dashboard"} <span aria-hidden="true">↗</span></button>
+              {configured === null && <button type="button" className="mk-secondary" onClick={() => {setError(""); setChecking(true); setSessionRetry(value => value + 1);}}>Retry connection</button>}
               <p className="mk-muted">Authorised staff only. This dashboard is not part of the public website.</p>
               <Link href="/">← Back to website</Link>
             </form>
@@ -169,7 +196,7 @@ export default function AdminClient() {
                   <span className="mk-nav-number">{tab.short}</span>{tab.title}<span className="mk-arrow" aria-hidden="true">↗</span>
                 </button>)}
               </nav>
-              <div className="mk-sidebar-bottom"><p>Training institute<br/>Richards Bay, KZN</p><Link href="/programmes">Public programmes ↗</Link><Link href="/learn">Student portal ↗</Link><button type="button" onClick={logout}>Sign out</button></div>
+              <div className="mk-sidebar-bottom"><p>Training institute<br/>Richards Bay, KZN</p><Link href="/programmes">Public programmes ↗</Link><Link href="/learn">Student portal ↗</Link><button type="button" onClick={logout} disabled={working}>Sign out</button></div>
             </aside>
             <div className="mk-main">
               <header className="mk-header"><div><p className="mk-eyebrow">OPERATIONS / {active.toUpperCase()}</p><p className="mk-date">Makabongwe Projects (Pty) Ltd</p></div><div className="mk-header-status"><span className="mk-dot"/><span>{data?.mode==="local-preview"?"Local programme drafts":"Programme service connected"}</span><span className="mk-last-sync">{lastChecked ? "Updated " + lastChecked.toLocaleTimeString("en-ZA", {timeZone:"Africa/Johannesburg",hour:"2-digit",minute:"2-digit",hour12:false}) + " SAST" : "Awaiting refresh"}</span><button type="button" className="mk-header-refresh" onClick={() => void reload().catch(() => setError("Programme data could not be refreshed."))}>Refresh</button></div></header>
@@ -213,7 +240,7 @@ export default function AdminClient() {
               {active==="enrolments" && <InstitutePanel view="enrolments" />}
               {active==="enquiries" && <section className="mk-section"><div className="mk-headline"><p className="mk-eyebrow">ENQUIRY TRACKING</p><h1>Incoming <em>opportunities.</em></h1><p>Track programme interest before committing to delivery dates.</p></div><div className="mk-metrics"><article><span>ENQUIRIES RECEIVED</span><strong>{data?.enquiryCount??"—"}</strong><p>{data?.mode==="supabase"?"Live database count":"Requires Supabase connection"}</p></article><article><span>PAYMENT RECORDS</span><strong>{data?.paymentCount??"—"}</strong><p>{data?.mode==="supabase"?"Live database count":"Requires Supabase connection"}</p></article></div><div className="mk-panel mk-inform"><span>SERVER-SIDE RECORDS</span><h2>No sensitive details in the browser until roles are set up.</h2><p>The website&apos;s existing enquiry and payment endpoints remain unchanged. Review individual records using authorised Supabase access, not a public API.</p><Link href="/contact">View public enquiry form ↗</Link></div></section>}
               {(active==="students" || active==="course-spaces" || active==="communications") && <InstitutePanel view={active} />}
-              {active==="settings" && <section className="mk-section"><div className="mk-headline"><p className="mk-eyebrow">ADMINISTRATION SETTINGS</p><h1>System <em>readiness.</em></h1></div><div className="mk-panel mk-settings"><h2>Current connection</h2><dl><div><dt>Environment</dt><dd>{data?.mode==="local-preview"?"Local draft / preview":data?.mode==="neon"?"Neon PostgreSQL / preview":"Supabase server connection"}</dd></div><div><dt>Administrator authentication</dt><dd>Protected session · HttpOnly cookie</dd></div><div><dt>Publishing</dt><dd>{data?.mode==="local-preview"?"Localhost only":data?.mode==="neon"?"Neon programmes":"Supabase CMS"}</dd></div><div><dt>Payment settings</dt><dd>Existing payment routes unchanged</dd></div></dl><p>Live publishing needs the Supabase server configuration and an explicitly enabled admin mode. The repository contains no production keys.</p><button className="mk-secondary" type="button" onClick={logout}>Sign out safely</button></div></section>}
+              {active==="settings" && <section className="mk-section"><div className="mk-headline"><p className="mk-eyebrow">ADMINISTRATION SETTINGS</p><h1>System <em>readiness.</em></h1></div><div className="mk-panel mk-settings"><h2>Current connection</h2><dl><div><dt>Environment</dt><dd>{data?.mode==="local-preview"?"Local draft / preview":data?.mode==="neon"?"Neon PostgreSQL / preview":data?.mode==="supabase"?"Supabase server connection":"Programme connection not yet verified"}</dd></div><div><dt>Administrator authentication</dt><dd>Protected session · HttpOnly cookie</dd></div><div><dt>Publishing</dt><dd>{data?.mode==="local-preview"?"Localhost only":data?.mode==="neon"?"Neon programmes":data?.mode==="supabase"?"Supabase CMS":"Not verified"}</dd></div><div><dt>Payment settings</dt><dd>Existing payment routes unchanged</dd></div></dl><p>Live publishing needs the Supabase server configuration and an explicitly enabled admin mode. The repository contains no production keys.</p><button className="mk-secondary" type="button" onClick={logout} disabled={working}>Sign out safely</button></div></section>}
               <footer className="mk-footer">MAKABONGWE PROJECTS <span>Internal operations dashboard · {new Date().getFullYear()}</span></footer>
             </div>
           </div>
