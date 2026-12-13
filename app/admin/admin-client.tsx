@@ -200,7 +200,7 @@ export default function AdminClient() {
             </aside>
             <div className="mk-main">
               <header className="mk-header"><div><p className="mk-eyebrow">OPERATIONS / {active.toUpperCase()}</p><p className="mk-date">Makabongwe Projects (Pty) Ltd</p></div><div className="mk-header-status"><span className="mk-dot"/><span>{data?.mode==="local-preview"?"Local programme drafts":"Programme service connected"}</span><span className="mk-last-sync">{lastChecked ? "Updated " + lastChecked.toLocaleTimeString("en-ZA", {timeZone:"Africa/Johannesburg",hour:"2-digit",minute:"2-digit",hour12:false}) + " SAST" : "Awaiting refresh"}</span><button type="button" className="mk-header-refresh" onClick={() => void reload().catch(() => setError("Programme data could not be refreshed."))}>Refresh</button></div></header>
-              {data?.mode==="local-preview" && <div className="mk-preview-note" role="note"><strong>LOCAL PREVIEW.</strong> Programme edits stay on this laptop. Student registration uses the separate Neon PostgreSQL preview database. Nothing changes on the live website or payment system.</div>}
+              {data?.mode==="local-preview" && <div className="mk-preview-note" role="note"><strong>LOCAL PREVIEW.</strong> Programme edits and student registrations stay in this local workspace. Nothing changes on the live website or payment system.</div>}
               {error && <div className="mk-alert" role="alert">{error}</div>}
               {message && <div className="mk-success" role="status">{message}</div>}
               {active==="overview" && <AdminOverview data={data} onNew={startNew} onEdit={edit} onNavigate={setActive} />}
