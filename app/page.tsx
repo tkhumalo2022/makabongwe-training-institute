@@ -18,7 +18,7 @@ export default async function Home() {
             <p className="hero-intro">Hands-on agricultural training in Richards Bay, from national certificates to enterprise programmes with practical mentorship.</p>
             <div className="button-row">
               <Link href="#find-training" className="button">Find a programme <span aria-hidden="true">→</span></Link>
-              <Link href="/contact#enquiry" className="hero-contact">Training for your organisation <span aria-hidden="true">↗</span></Link>
+              <Link href="/contact#enquiry" className="hero-contact">Training for your organisation <span aria-hidden="true">→</span></Link>
             </div>
           </div>
           <div className="hero-visual">
@@ -63,7 +63,7 @@ export default async function Home() {
               <li key={code}>
                 <div><small>National certificate · SAQA {code}</small><h3>{title.replace(/^National Certificate:\s*/i, "")}</h3></div>
                 <span>{nqf} · {duration}</span>
-                <Link href={`/enrol?course=${encodeURIComponent(code)}`} aria-label={`Enrol: ${title}, ${nqf}, SAQA ${code}`}>Enrol <span aria-hidden="true">↗</span></Link>
+                <Link href={`/enrol?course=${encodeURIComponent(code)}`} aria-label={`Enrol: ${title}, ${nqf}, SAQA ${code}`}>Enrol <span aria-hidden="true">→</span></Link>
               </li>
             ))}
           </ul>
