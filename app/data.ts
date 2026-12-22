@@ -3,7 +3,7 @@ export const services = [
     number: "01",
     title: "Agricultural Skills Development",
     summary:
-      "Practical agricultural learning that builds skills, confidence and productive capability—from beginner workshops to structured accredited programmes.",
+      "Choose a beginner workshop or study towards a national certificate in crop or livestock production.",
     items: [
       "Poultry, animal production, plant production and horticulture streams within approved scope",
       "Farm management, agricultural health and safety, stock control and recordkeeping",
@@ -15,7 +15,7 @@ export const services = [
     number: "02",
     title: "Poultry Production & Enterprise Support",
     summary:
-      "End-to-end poultry support—from housing and feeding to records, enterprise planning, incubation and market readiness.",
+      "Plan housing and feed, care for your flock and calculate what to charge for eggs or chickens.",
     items: [
       "Broiler, layer and dual-purpose chicken training",
       "Housing, equipment, feeding and flock-management guidance",
@@ -27,7 +27,7 @@ export const services = [
     number: "03",
     title: "Food Security & Sustainable Agriculture",
     summary:
-      "Sustainable food gardens and community agriculture projects that strengthen nutrition, practical skills and local resilience.",
+      "Plan a food garden and learn how to keep it producing through the seasons.",
     items: [
       "Household, community, school, church and ECD food gardens",
       "Horticulture, seedlings and seasonal planting programmes",
@@ -39,7 +39,7 @@ export const services = [
     number: "04",
     title: "Youth, Women & Community Empowerment",
     summary:
-      "Inclusive programmes that help youth, women, families and communities build skills, livelihoods and enterprises.",
+      "Start a farming project with your family, youth group or cooperative.",
     items: [
       "Youth agricultural entrepreneurship programmes",
       "Women-in-agriculture and family livelihood initiatives",
@@ -51,7 +51,7 @@ export const services = [
     number: "05",
     title: "Enterprise Incubation & Mentorship",
     summary:
-      "Structured business support that helps emerging farmers plan, manage, market and grow viable agricultural enterprises.",
+      "Work with a mentor on your farm budget, production records and sales plan.",
     items: [
       "Business models, budgets, cash-flow, costing and pricing",
       "Production records, stock control and financial discipline",
@@ -63,7 +63,7 @@ export const services = [
     number: "06",
     title: "Programme Implementation & Consultancy",
     summary:
-      "Reliable end-to-end programme delivery for institutions that need planning, training, implementation, monitoring and impact reporting.",
+      "We help organisations choose a training site, recruit participants and report on their progress.",
     items: [
       "Needs assessments, feasibility studies and programme design",
       "Beneficiary recruitment, screening and administration",
@@ -83,7 +83,7 @@ export const trainingDays = [
   ["07", "Biosecurity & prevention", "Implement hygiene, access-control and prevention routines."],
   ["08", "Stock & production records", "Track flock numbers, mortality, feed and production."],
   ["09", "Financial management", "Budget, record expenses, calculate sales and understand profit."],
-  ["10", "Business plan & mentorship", "Complete an action plan and enter the support pathway."],
+  ["10", "Business plan & mentorship", "Write a business plan and agree on the next steps with a mentor."],
 ];
 
 export const programmes = [
@@ -128,20 +128,20 @@ export const accreditedQualifications = [
 ];
 
 export const deliverySteps = [
-  ["Diagnose", "Confirm objectives, beneficiaries, location and expected outcomes."],
-  ["Design", "Build the scope, budget, learning plan and reporting framework."],
-  ["Mobilise", "Recruit learners and prepare people, venues, materials and logistics."],
-  ["Deliver", "Facilitate learning, demonstrations, assessments and learner support."],
-  ["Implement", "Coordinate starter inputs, setup and enterprise action plans."],
-  ["Mentor", "Provide structured technical and business follow-up."],
-  ["Measure", "Track progress, risks and outcomes with evidence-based reporting."],
+  ["Diagnose", "Agree who the training is for, where it will run and what learners should achieve."],
+  ["Design", "Set a budget and agree on the lessons and reporting dates."],
+  ["Mobilise", "Recruit learners, book the venue and prepare the materials."],
+  ["Deliver", "Demonstrate tasks, guide practice and assess learners."],
+  ["Implement", "Help learners set up their projects with the agreed supplies."],
+  ["Mentor", "Follow up on farm work and business decisions."],
+  ["Measure", "Review records and report what worked and where help is needed."],
 ];
 
 export const values = [
-  ["Practical impact", "Skills that can be applied in real production and business environments."],
-  ["Integrity", "Honest communication, responsible resources and accurate reporting."],
-  ["Inclusion", "Opportunity for youth, women, persons with disabilities and underserved communities."],
-  ["Excellence", "Professional standards in training, quality assurance and learner support."],
-  ["Sustainability", "Responsible production, reinvestment and long-term enterprise growth."],
-  ["Partnership", "Collaboration with communities, institutions, government and industry."],
+  ["Practical impact", "Practise farm tasks and use the results to make business decisions."],
+  ["Integrity", "Explain how we use resources and report progress accurately."],
+  ["Inclusion", "Make training accessible to young people, women and people with disabilities."],
+  ["Excellence", "Check the quality of teaching, assessment and learner support."],
+  ["Sustainability", "Plan how to maintain production and reinvest in the farm."],
+  ["Partnership", "Work with communities, public institutions and local businesses."],
 ];

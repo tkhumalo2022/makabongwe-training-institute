@@ -5,33 +5,38 @@ import { CheckoutForm } from "./checkout-form";
 
 export const metadata: Metadata = {
   title: "Programme checkout",
-  description: "Complete your Makabongwe programme enrolment and payment details.",
+  description:
+    "Complete your Makabongwe programme enrolment and payment details.",
 };
 
 type CheckoutPageProps = {
   searchParams: Promise<{ programme?: string; amount?: string }>;
 };
 
-export default async function CheckoutPage({ searchParams }: CheckoutPageProps) {
+export default async function CheckoutPage({
+  searchParams,
+}: CheckoutPageProps) {
   const params = await searchParams;
   const programme = params.programme?.trim() || "Makabongwe programme";
   const parsedAmount = Number(params.amount);
-  const amount = Number.isFinite(parsedAmount) && parsedAmount > 0 ? parsedAmount : undefined;
+  const amount =
+    Number.isFinite(parsedAmount) && parsedAmount > 0
+      ? parsedAmount
+      : undefined;
 
   return (
-    <main>
+    <main id="content">
       <PageHero
-        eyebrow="Secure enrolment"
-        title="Complete your programme registration."
-        intro="Confirm the learner details below. Payment will activate automatically once the selected provider credentials are added."
+        title="Programme checkout"
+        intro="Check the programme and fee before entering your details. Contact admissions if your fee is still pending."
         action="Contact admissions"
       />
 
-      <section className="section">
+      <section className="section checkout">
         <div className="shell">
           <div className="split-heading">
             <div>
-              <p className="eyebrow dark"><span />Selected programme</p>
+              <p className="programme-label">Selected programme</p>
               <h2>{programme}</h2>
             </div>
             <p>
@@ -44,7 +49,13 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
           <CheckoutForm programme={programme} amount={amount} />
 
           <p>
-            Need help before continuing? <Link href={`/contact?service=${encodeURIComponent(programme)}#enquiry`}>Send a programme enquiry</Link>.
+            Need help before continuing?{" "}
+            <Link
+              href={`/contact?service=${encodeURIComponent(programme)}#enquiry`}
+            >
+              Send a programme enquiry
+            </Link>
+            .
           </p>
         </div>
       </section>

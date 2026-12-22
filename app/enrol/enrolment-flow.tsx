@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import type { Applicant, Course } from "../lib/payments";
 const money = (c: number) =>
   new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR" }).format(
@@ -17,7 +19,10 @@ const empty: Applicant = {
   notes: "",
   acceptedPolicies: false,
 };
-export function EnrolmentFlow() {
+export function EnrolmentFlow({ names }: { names: Record<string, string> }) {
+  const [requested, setRequested] = useState("");
+  const [catalogueError, setCatalogueError] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [courses, setCourses] = useState<Course[]>([]),
     [selected, setSelected] = useState<Course | null>(null),
     [step, setStep] = useState(1),
@@ -31,12 +36,16 @@ export function EnrolmentFlow() {
     [submitting, setSubmitting] = useState(false);
   const submitted = useRef(false);
   useEffect(() => {
-    fetch("/api/courses")
+    const controller = new AbortController();
+    const wanted = new URLSearchParams(location.search).get("course");
+    const requestedName =
+      wanted && Object.hasOwn(names, wanted) ? names[wanted] : "";
+    fetch("/api/courses", { signal: controller.signal })
       .then(async (r) => {
         const j = await r.json();
         if (!r.ok) throw new Error(j.message);
         setCourses(j.courses);
-        const wanted = new URLSearchParams(location.search).get("course");
+
         if (wanted) {
           const matched = j.courses.find(
             (c: Course) => String(c.id) === wanted || c.slug === wanted,
@@ -46,12 +55,23 @@ export function EnrolmentFlow() {
             matched.priceCents + matched.registrationFeeCents > 0
           ) {
             setSelected(matched);
+            setRequested("");
+          } else {
+            setRequested(requestedName || matched?.title || "");
           }
         }
       })
-      .catch((e) => setError(e.message || "Courses could not be loaded."))
-      .finally(() => setLoading(false));
-  }, []);
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setRequested(requestedName);
+          setCatalogueError(true);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, [retry, names]);
   const filtered = useMemo(
     () =>
       courses.filter(
@@ -97,13 +117,14 @@ export function EnrolmentFlow() {
       <div className="shell enrol-shell">
         <ol className="progress" aria-label="Enrolment progress">
           {[
-            "Select course",
-            "Your details",
+            "Course",
+            "Details",
             "Review & pay",
-            "Confirmation",
+            "Receipt",
           ].map((x, i) => (
             <li
               key={x}
+              aria-current={step === i + 1 ? "step" : undefined}
               className={
                 step === i + 1 ? "current" : step > i + 1 ? "done" : ""
               }
@@ -120,100 +141,165 @@ export function EnrolmentFlow() {
         )}
         {step === 1 && (
           <>
-            <div className="course-tools">
-              <label>
-                Search courses
-                <input
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Course name"
-                />
-              </label>
-              <label>
-                Department
-                <select
-                  value={department}
-                  onChange={(e) => setDepartment(e.target.value)}
-                >
-                  <option value="">All departments</option>
-                  {depts.map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Delivery mode
-                <select value={mode} onChange={(e) => setMode(e.target.value)}>
-                  <option value="">All modes</option>
-                  {modes.map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
             {loading ? (
-              <p className="state-card">Loading available courses…</p>
-            ) : filtered.length === 0 ? (
-              <p className="state-card">No courses match your filters.</p>
+              <p role="status">Loading courses…</p>
             ) : (
-              <div className="course-grid">
-                {filtered.map((c) => (
-                  <article
-                    key={c.id}
-                    className={`course-card ${selected?.id === c.id ? "selected" : ""}`}
-                  >
-                    <div className="course-image">
-                      {c.imageUrl ? (
-                        <img src={c.imageUrl} alt="" />
-                      ) : (
-                        <span>Makabongwe Training Institute</span>
-                      )}
-                    </div>
-                    <p className="course-dept">{c.department}</p>
-                    <h2>{c.title}</h2>
-                    <p>{c.description}</p>
-                    <dl>
-                      <div>
-                        <dt>Duration</dt>
-                        <dd>{c.duration}</dd>
-                      </div>
-                      <div>
-                        <dt>Mode</dt>
-                        <dd>{c.deliveryMode}</dd>
-                      </div>
-                      <div>
-                        <dt>Location</dt>
-                        <dd>{c.location}</dd>
-                      </div>
-                      <div>
-                        <dt>Availability</dt>
-                        <dd>{c.availableIntake || "Available"}</dd>
-                      </div>
-                    </dl>
-                    <strong className="course-price">
-                      {c.priceCents + c.registrationFeeCents > 0
-                        ? money(c.priceCents + c.registrationFeeCents)
-                        : "Price to be confirmed"}
-                    </strong>
-                    <button
-                      className="button button-dark"
-                      disabled={
-                        !c.isAvailable ||
-                        c.priceCents + c.registrationFeeCents <= 0
+              (catalogueError ||
+                !courses.length ||
+                (requested && !selected)) && (
+                <div className="intake-note" role="status">
+                  {requested && !selected && <strong>{requested}</strong>}
+                  <p>
+                    {catalogueError
+                      ? "We couldn’t load the course list. Try again or contact us about intake dates."
+                      : "Online enrolment is currently closed for " +
+                        (requested ? "this programme." : "all courses.")}
+                  </p>
+                  <div>
+                    {catalogueError && (
+                      <button
+                        type="button"
+                        className="button"
+                        onClick={() => {
+                          setLoading(true);
+                          setCatalogueError(false);
+                          setRetry((r) => r + 1);
+                        }}
+                      >
+                        Try again
+                      </button>
+                    )}
+                    <Link
+                      className="text-link"
+                      href={
+                        "/contact?service=" +
+                        encodeURIComponent(
+                          requested || "Agricultural training",
+                        ) +
+                        "#enquiry"
                       }
-                      onClick={() => setSelected(c)}
-                      aria-pressed={selected?.id === c.id}
                     >
-                      {!c.isAvailable ||
-                      c.priceCents + c.registrationFeeCents <= 0
-                        ? "Intake not yet open"
-                        : selected?.id === c.id
-                          ? "Selected"
-                          : "Select Course"}
+                      Ask about the next intake
+                    </Link>
+                  </div>
+                </div>
+              )
+            )}
+            {courses.length > 0 && (
+              <>
+                <div className="course-tools">
+                  <label>
+                    Search courses
+                    <input
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      placeholder="Course name"
+                    />
+                  </label>
+                  <label>
+                    Department
+                    <select
+                      value={department}
+                      onChange={(e) => setDepartment(e.target.value)}
+                    >
+                      <option value="">All departments</option>
+                      {depts.map((x) => (
+                        <option key={x}>{x}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Delivery mode
+                    <select
+                      value={mode}
+                      onChange={(e) => setMode(e.target.value)}
+                    >
+                      <option value="">All modes</option>
+                      {modes.map((x) => (
+                        <option key={x}>{x}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                {filtered.length === 0 ? (
+                  <div className="intake-note" role="status">
+                    <p>No courses match these filters.</p>
+                    <button
+                      className="text-link"
+                      onClick={() => {
+                        setSearch("");
+                        setDepartment("");
+                        setMode("");
+                      }}
+                    >
+                      Clear filters
                     </button>
-                  </article>
-                ))}
-              </div>
+                  </div>
+                ) : (
+                  <div className="course-grid">
+                    {filtered.map((c) => (
+                      <article
+                        key={c.id}
+                        className={`course-card ${selected?.id === c.id ? "selected" : ""}`}
+                      >
+                        {c.imageUrl && (
+                          <div className="course-image">
+                            <Image unoptimized src={c.imageUrl} width={460} height={175} alt="" />
+                          </div>
+                        )}
+                        <p className="course-dept">{c.department}</p>
+                        <h2>{c.title}</h2>
+                        <p>{c.description}</p>
+                        <dl>
+                          <div>
+                            <dt>Duration</dt>
+                            <dd>{c.duration}</dd>
+                          </div>
+                          <div>
+                            <dt>Mode</dt>
+                            <dd>{c.deliveryMode}</dd>
+                          </div>
+                          <div>
+                            <dt>Location</dt>
+                            <dd>{c.location}</dd>
+                          </div>
+                          <div>
+                            <dt>Availability</dt>
+                            <dd>
+                              {c.availableIntake ||
+                                (c.isAvailable &&
+                                c.priceCents + c.registrationFeeCents > 0
+                                  ? "Open"
+                                  : "To be confirmed")}
+                            </dd>
+                          </div>
+                        </dl>
+                        <strong className="course-price">
+                          {c.priceCents + c.registrationFeeCents > 0
+                            ? money(c.priceCents + c.registrationFeeCents)
+                            : "Price to be confirmed"}
+                        </strong>
+                        <button
+                          className="button button-dark"
+                          disabled={
+                            !c.isAvailable ||
+                            c.priceCents + c.registrationFeeCents <= 0
+                          }
+                          onClick={() => setSelected(c)}
+                          aria-pressed={selected?.id === c.id}
+                        >
+                          {!c.isAvailable ||
+                          c.priceCents + c.registrationFeeCents <= 0
+                            ? "Intake not yet open"
+                            : selected?.id === c.id
+                              ? "Selected"
+                              : "Select course"}
+                        </button>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
             {selected && (
               <aside className="checkout-summary">
@@ -341,8 +427,8 @@ export function EnrolmentFlow() {
               <p className="field-error">{errors.acceptedPolicies}</p>
             )}
             <p className="secure-notice">
-              🔒 You will pay securely on Paystack. Makabongwe does not collect
-              or store card details.
+              Paystack handles your payment. Makabongwe does not collect or
+              store card details.
             </p>
             <div className="panel-actions">
               <button

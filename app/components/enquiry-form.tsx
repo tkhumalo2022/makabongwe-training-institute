@@ -1,6 +1,17 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+
+const services = [
+  "Agricultural training",
+  "Poultry enterprise support",
+  "Food garden project",
+  "Youth or community programme",
+  "Enterprise mentorship",
+  "Programme implementation / consultancy",
+  "Partnership discussion",
+];
 
 type FormState = {
   status: "idle" | "loading" | "success" | "error";
@@ -16,6 +27,12 @@ function getLocalDateInputValue() {
 }
 
 export function EnquiryForm() {
+  const requested =
+    useSearchParams().get("service")?.trim().slice(0, 160) || "";
+  const options =
+    requested && !services.includes(requested)
+      ? [requested, ...services]
+      : services;
   const formRef = useRef<HTMLFormElement>(null);
   const [minimumStartDate] = useState(getLocalDateInputValue);
   const [formState, setFormState] = useState<FormState>({
@@ -97,7 +114,7 @@ export function EnquiryForm() {
     >
       <div className="form-grid">
         <label>
-          Full name
+          Full name *
           <input
             name="fullName"
             required
@@ -117,7 +134,7 @@ export function EnquiryForm() {
           />
         </label>
         <label>
-          Phone number
+          Phone number *
           <input
             name="phone"
             required
@@ -125,14 +142,14 @@ export function EnquiryForm() {
             inputMode="tel"
             minLength={7}
             maxLength={40}
-            pattern="[+()0-9 .-]{7,40}"
+            pattern={"[+\\(\\)0-9 .\\-]{7,40}"}
             title="Enter a valid phone number using numbers and common phone symbols."
             autoComplete="tel"
             placeholder="e.g. 081 234 5678"
           />
         </label>
         <label>
-          Email address
+          Email address *
           <input
             name="email"
             required
@@ -143,18 +160,19 @@ export function EnquiryForm() {
           />
         </label>
         <label>
-          Service needed
-          <select name="serviceProgramme" required defaultValue="">
+          Service or programme *
+          <select
+            key={requested}
+            name="serviceProgramme"
+            required
+            defaultValue={requested}
+          >
             <option value="" disabled>
               Select a service
             </option>
-            <option>Agricultural training</option>
-            <option>Poultry enterprise support</option>
-            <option>Food garden project</option>
-            <option>Youth or community programme</option>
-            <option>Enterprise mentorship</option>
-            <option>Programme implementation / consultancy</option>
-            <option>Partnership discussion</option>
+            {options.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
           </select>
         </label>
         <label>
@@ -190,14 +208,14 @@ export function EnquiryForm() {
         </label>
       </div>
       <label>
-        Tell us about the need
+        How can we help? *
         <textarea
           name="message"
           required
           minLength={10}
           maxLength={2000}
           rows={5}
-          placeholder="What outcome would you like the programme to achieve?"
+          placeholder="Tell us about the training you need."
         />
       </label>
       <label className="honeypot-field" aria-hidden="true">
@@ -209,7 +227,7 @@ export function EnquiryForm() {
         />
       </label>
       <button className="button" type="submit" disabled={isSending}>
-        {isSending ? "Sending..." : "Send enquiry"} <span>↗</span>
+        {isSending ? "Sending..." : "Send enquiry"}
       </button>
       {formState.message && (
         <p

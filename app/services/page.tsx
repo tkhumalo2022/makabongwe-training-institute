@@ -2,29 +2,66 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "../components/page-hero";
 import { getServices } from "../lib/cms";
+import { Arrow } from "../components/brand";
 
-export const metadata: Metadata = { title: "Services", description: "Explore Makabongwe's six agricultural training, enterprise and programme implementation service pillars." };
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Explore farmer training, poultry support, food gardens, mentoring and programme planning in KwaZulu-Natal.",
+};
 
 export default async function ServicesPage() {
   const services = await getServices();
-
   return (
-    <main>
-      <PageHero eyebrow="Six integrated service pillars" title="Skills, enterprise and sustainable agriculture." intro="Flexible enough for individuals and community groups. Structured enough for municipalities, government departments, companies, funders and implementing partners." action="Request a tailored proposal" />
-      <section className="section service-detail-list">
-        <div className="shell">
-          {services.map((service, i) => (
-            <article className="service-detail" key={service.number}>
-              <div className="service-index"><span>{service.number}</span><small>Service pillar</small></div>
-              <div><h2>{service.title}</h2><p className="service-summary">{service.summary}</p></div>
-              <ul>{service.items.map(item => <li key={item}>{item}</li>)}</ul>
-              <Link href={`/contact?service=${encodeURIComponent(service.title)}#enquiry`} className="round-link" aria-label={`Enquire about ${service.title}`}>↗</Link>
-              {i === 1 && <img className="service-inline-image" src="/images/poultry-programme.webp" alt="Small-scale poultry farmer applying practical flock management" />}
-            </article>
-          ))}
+    <main id="content">
+      <PageHero
+        title="Training and farm support"
+        intro="We work with farmers, schools, cooperatives, municipalities and funders. Choose a service to tell us what your group needs."
+        action="Request a proposal"
+      />
+      <section className="shell" aria-label="Services">
+        {services.map(({ number, title, items, summary }) => (
+          <article
+            className="service-detail split-heading"
+            id={"service-" + number}
+            key={number}
+          >
+            <div>
+              <h2>{title}</h2>
+              <p>{summary}</p>
+              <Link
+                href={
+                  "/contact?service=" + encodeURIComponent(title) + "#enquiry"
+                }
+                className="text-link"
+                aria-label={"Enquire about " + title}
+              >
+                Enquire <Arrow />
+              </Link>
+            </div>
+            <ul className="service-list">
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+      <section className="section tint">
+        <div className="shell split-heading">
+          <h2>Certificates and workshops</h2>
+          <div>
+            <p>
+              Our national certificates follow AgriSETA requirements. Short
+              workshops carry no credits and may include a certificate of
+              attendance.
+            </p>
+            <Link href="/agriseta" className="text-link">
+              Check accredited qualifications <Arrow />
+            </Link>
+          </div>
         </div>
       </section>
-      <section className="accreditation-callout"><div className="shell"><span className="large-mark">A</span><div><p className="eyebrow"><span />Accredited and practical learning</p><h2>The right learning route, clearly defined.</h2></div><div><p>Accredited delivery is offered only within Makabongwe&apos;s approved scope and relevant enrolment, assessment, moderation and certification requirements. Short workshops are clearly identified as non-credit-bearing and may include certificates of attendance.</p><Link href="/contact#enquiry" className="text-link light">Confirm programme suitability <span>→</span></Link></div></div></section>
     </main>
   );
 }

@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Source_Sans_3, Newsreader } from "next/font/google";
 import "./globals.css";
-import "./mobile.css";
-import "./mobile-header-fix.css";
+
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
+});
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  weight: ["500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -43,9 +48,7 @@ export const metadata: Metadata = {
     images: ["/images/social-preview.png"],
   },
   icons: {
-    icon: [
-      { url: "/images/makabongwe-logo.webp", type: "image/webp" },
-    ],
+    icon: [{ url: "/images/makabongwe-logo.webp", type: "image/webp" }],
     shortcut: "/images/makabongwe-logo.webp",
     apple: "/images/makabongwe-logo.webp",
   },
@@ -63,8 +66,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} antialiased`}>
+    <html lang="en-ZA">
+      <body
+        className={`${sourceSans.variable} ${newsreader.variable} antialiased`}
+      >
         <SiteHeader />
         {children}
         <SiteFooter />

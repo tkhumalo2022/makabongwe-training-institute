@@ -42,7 +42,6 @@ export function PaymentResult() {
   if (loading)
     return (
       <div className="result-card">
-        <span className="result-icon">⏳</span>
         <h1>Verifying your payment…</h1>
         <p>
           Please keep this page open while Paystack confirms your transaction.
@@ -52,11 +51,7 @@ export function PaymentResult() {
   if (result?.status === "success")
     return (
       <div className="result-card success">
-        <span className="result-icon">✓</span>
-        <p className="eyebrow dark">
-          <span />
-          Payment confirmed
-        </p>
+        <p className="programme-label">Payment confirmed</p>
         <h1>Thank you, {result.applicantName}.</h1>
         <p>
           Your enrolment for <strong>{result.courseTitle}</strong> has been
@@ -90,7 +85,6 @@ export function PaymentResult() {
   const pending = result?.status === "pending";
   return (
     <div className="result-card">
-      <span className="result-icon">{pending ? "…" : "!"}</span>
       <h1>
         {pending ? "Payment is still processing" : "Payment not confirmed"}
       </h1>

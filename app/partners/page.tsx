@@ -1,39 +1,131 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "../components/page-hero";
+import { Arrow } from "../components/brand";
 import { getDeliverySteps } from "../lib/cms";
 
-export const metadata: Metadata = { title: "For Partners", description: "Partner with Makabongwe on practical agricultural training, food security, youth enterprise and community development programmes." };
+export const metadata: Metadata = {
+  title: "For Partners",
+  description:
+    "Partner with Makabongwe on practical agricultural training, food security, youth enterprise and community development programmes.",
+};
 
 const clients = [
-  ["Municipalities", "Local economic development, youth opportunity, food security, poverty alleviation and cooperative support."],
-  ["Government departments", "Agriculture, education, social development, youth and community initiatives."],
-  ["SETAs & skills funders", "Accredited and workplace-linked skills programmes within approved scope."],
-  ["Companies & CSI partners", "Community development, youth employment, supplier development and measurable local impact."],
-  ["Schools, ECDs & churches", "Food gardens, youth skills, community poultry and practical awareness programmes."],
-  ["NGOs & foundations", "Livelihood, nutrition, inclusion and enterprise programmes with reliable reporting."],
+  [
+    "Municipalities",
+    "Community food gardens, youth projects and support for cooperatives.",
+  ],
+  [
+    "Government departments",
+    "Agriculture, education, social development, youth and community initiatives.",
+  ],
+  [
+    "SETAs & skills funders",
+    "Accredited and workplace-linked skills programmes within approved scope.",
+  ],
+  [
+    "Companies & CSI partners",
+    "Training young farmers and helping small suppliers reach buyers.",
+  ],
+  [
+    "Schools, ECDs & churches",
+    "Food gardens, youth skills, community poultry and practical awareness programmes.",
+  ],
+  [
+    "NGOs & foundations",
+    "Nutrition and small business projects with regular progress reports.",
+  ],
 ];
 
-const kpis = ["Learner reach & inclusion", "Attendance & participation", "Completion & skills gain", "Enterprise activation", "Production & recordkeeping", "Income & food security", "3, 6 & 12-month sustainability", "Partner satisfaction"];
+const kpis = [
+  "Learner reach & inclusion",
+  "Attendance & participation",
+  "Completion & skills gain",
+  "Enterprise activation",
+  "Production & recordkeeping",
+  "Income & food security",
+  "3, 6 & 12-month sustainability",
+  "Partner satisfaction",
+];
 
 export default async function PartnersPage() {
   const deliverySteps = await getDeliverySteps();
 
   return (
-    <main>
-      <PageHero eyebrow="For partners" title="A practical delivery partner for measurable community impact." intro="Makabongwe designs, mobilises, delivers, mentors and reports—giving institutions one accountable pathway from programme idea to beneficiary outcome." action="Request a partnership meeting" />
-      <section className="accreditation-partner-feature">
-        <div className="shell partner-feature-grid">
-          <Link className="partner-logo-card partner-logo-card-large" href="/agriseta" aria-label="View Makabongwe's AgriSETA accreditation"><img src="/images/agriseta-logo.png" alt="AgriSETA logo" /></Link>
-          <div><p className="eyebrow"><span />Accreditation partner</p><h2>AgriSETA</h2><p>Makabongwe is accredited by the AgriSETA ETQA to deliver five 12-month national certificate programmes across animal production, plant production, poultry production and horticulture.</p></div>
-          <div className="partner-feature-actions"><p>Provider code: <strong>AGRI/c prov/2859/24</strong><br />Accreditation valid: <strong>30 June 2026 - 30 June 2028</strong></p><Link href="/agriseta" className="button">View accreditation <span>→</span></Link></div>
+    <main id="content">
+      <PageHero
+        title="Training for groups"
+        intro="We help you choose a programme, recruit learners and arrange training at a suitable farm, school or community venue. Mentors follow up with the group after the course."
+        action="Request a proposal"
+        actionHref="/contact?service=Partnership%20discussion#enquiry"
+      />
+      <section id="who-we-work-with" className="section shell split-heading">
+        <div>
+          <h2>Who we work with</h2>
+          <p>
+            For groups working towards a national certificate, we offer five
+            AgriSETA-accredited qualifications.
+          </p>
+          <Link href="/agriseta" className="text-link">
+            View our accreditation <Arrow />
+          </Link>
+        </div>
+        <dl className="definitions">
+          {clients.map(([title, text]) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="section tint">
+        <div className="shell split-heading">
+          <div>
+            <h2>Planning a project</h2>
+            <p>
+              Funders agree on the budget and who qualifies. Local partners help
+              find a venue and reach learners. Makabongwe coordinates training,
+              mentoring and reporting.
+            </p>
+            <p>
+              We work with suppliers and buyers where possible to help
+              participants source equipment and find markets.
+            </p>
+          </div>
+          <ol className="schedule">
+            {deliverySteps.map(([title, text], i) => (
+              <li key={title}>
+                <span>Step {i + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
-      <section className="section clients-section" id="who-we-work-with"><div className="shell"><div className="section-heading"><div><p className="eyebrow dark"><span />Who we work with</p><h2>Programmes shaped around public and community priorities.</h2></div></div><div className="client-grid">{clients.map(([title, text], i) => <article key={title}><span>{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
-      <section className="delivery-dark"><div className="shell"><div className="split-heading light-copy"><div><p className="eyebrow"><span />Delivery model</p><h2>From need to evidence.</h2></div><p>Our structured process keeps objectives, responsibilities, beneficiaries, logistics, practical activities and reporting connected from day one.</p></div><div className="delivery-track">{deliverySteps.map(([title, text], i) => <article key={title}><span>{i + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
-      <section className="section partnership-model"><div className="shell partnership-grid"><div><p className="eyebrow dark"><span />Partnership model</p><h2>Clear roles. Shared outcomes.</h2><p className="lead">Every programme is stronger when responsibilities are agreed before mobilisation.</p></div><div className="role-list"><article><h3>Makabongwe</h3><p>Design, training, learner support, technical guidance, mentorship, monitoring and reporting.</p></article><article><h3>Funding partner</h3><p>Funding, strategic oversight, beneficiary criteria and impact expectations.</p></article><article><h3>Community or municipality</h3><p>Local mobilisation, venues, verification, infrastructure support and coordination.</p></article><article><h3>Suppliers & markets</h3><p>Quality inputs, equipment, specialist support, market information and buying pathways where available.</p></article></div></div></section>
-      <section className="impact-band"><div className="shell impact-grid"><div><p className="eyebrow"><span />Monitoring & evaluation</p><h2>Impact that can be seen, tracked and reported.</h2><p>We track practical progress through learner evidence, assessments, production records, site visits, case studies and milestone reports.</p></div><div className="kpi-cloud">{kpis.map(kpi => <span key={kpi}>{kpi}</span>)}</div></div></section>
-      <section className="section centre-cta"><div className="shell"><p className="eyebrow dark"><span />Build with us</p><h2>Have a community, youth, food-security or enterprise objective?</h2><p>Let&apos;s shape a credible programme around the people, place, budget and outcomes.</p><Link href="/contact#enquiry" className="button button-dark">Request a tailored proposal <span>↗</span></Link></div></section>
+      <section className="section shell split-heading">
+        <div>
+          <h2>What we report</h2>
+          <p>
+            We use attendance registers, assessments, site visits and farm
+            records to show how learners are progressing.
+          </p>
+          <Link
+            href="/contact?service=Partnership%20discussion#enquiry"
+            className="button"
+          >
+            Discuss your project <Arrow />
+          </Link>
+        </div>
+        <ul className="service-list">
+          {kpis.map((kpi) => (
+            <li key={kpi}>{kpi}</li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
