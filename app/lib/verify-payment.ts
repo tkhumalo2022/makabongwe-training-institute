@@ -7,7 +7,7 @@ const unavailable = () => ({
   retryNotification: false,
 });
 
-export async function verifyPayment(reference: string) {
+export async function verifyPayment(reference: string, sendNotifications = true) {
   const config = getServerConfig();
   if (!config) return unavailable();
   if (!/^[A-Za-z0-9._-]{8,120}$/.test(reference)) return { httpStatus: 400, body: { status: "error", message: "Invalid payment reference." }, retryNotification: false };
@@ -44,14 +44,15 @@ export async function verifyPayment(reference: string) {
     if (!enrolment.ok) return unavailable();
 
     const course = payment.cms_programmes as { title?: string } | null;
-    const delivery = await sendPaymentNotifications(config, {
+    // The signed webhook owns delivery; the browser needs payment confirmation, not email completion.
+    const delivery = sendNotifications ? await sendPaymentNotifications(config, {
       paymentId: String(payment.id),
       reference,
       customerEmail: String(payment.customer_email || ""),
       courseTitle: course?.title || "Makabongwe programme",
       amount: Number(payment.amount),
       paidAt: String(data.paid_at || payment.paid_at || ""),
-    });
+    }) : { retry: false };
     // The callback deliberately excludes the applicant's name and email. A
     // payment reference must not allow a caller to retrieve applicant identity.
     return { httpStatus: 200, body: { status: "success", reference, courseTitle: course?.title, amount: Number(payment.amount), currency: "ZAR" }, retryNotification: delivery.retry };
