@@ -27,3 +27,13 @@ test("academy design includes responsive and accessible interaction styles", asy
   assert.match(css, /:focus-visible/);
   assert.match(css, /@media/);
 });
+
+test("academy film uses local assets, user-controlled playback and truthful attribution", async () => {
+  const page = await read("app/page.tsx");
+  assert.match(page, /<video[^>]*controls muted playsInline preload="none"/);
+  assert.doesNotMatch(page, /autoPlay|autoplay|<iframe/);
+  assert.match(page, /illustrative footage/);
+  assert.match(page, /poster="\/images\/hands-planting-seedlings.jpg"/);
+  await access(new URL("public/videos/hands-planting-seedlings.mp4", root));
+  await access(new URL("public/images/hands-planting-seedlings.jpg", root));
+});

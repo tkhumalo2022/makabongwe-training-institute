@@ -14,7 +14,7 @@ export default async function Home() {
           <div className="academy-hero-copy">
             <p className="academy-kicker"><span aria-hidden="true" /> Agricultural training institute</p>
             <h1 id="academy-title">Learn to farm.<br /><em>Build a livelihood.</em></h1>
-            <p>Practical agricultural training, enterprise development and mentorship for young people, farmers and communities.</p>
+            <p>Whether you are starting with your first seedling or building a farming enterprise, we help you learn practical skills and take your next step close to home.</p>
             <div className="academy-actions">
               <Link href="/enrol" className="button academy-primary">Explore enrolment <span aria-hidden="true">&#8599;</span></Link>
               <Link href="/programmes" className="academy-secondary">Explore programmes <span aria-hidden="true">&#8594;</span></Link>
@@ -22,8 +22,11 @@ export default async function Home() {
             <p className="academy-location">Richards Bay, KwaZulu-Natal</p>
           </div>
           <figure className="academy-hero-image">
-            <img src="/images/hero-agriculture.webp" alt="Agricultural trainees learning practical crop production with a mentor" fetchPriority="high" />
-            <figcaption><span>01 / Practical learning</span><span>Training. Application. Mentorship.</span></figcaption>
+            <video aria-label="Hands planting seedlings in fertile soil" aria-describedby="academy-film-caption" controls muted playsInline preload="none" poster="/images/hands-planting-seedlings.jpg" width={1280} height={720}>
+              <source src="/videos/hands-planting-seedlings.mp4" type="video/mp4" />
+              Your browser does not support video playback. The film shows hands planting young seedlings in soil.
+            </video>
+            <figcaption id="academy-film-caption"><span>Practical skills start here</span><span>16-second illustrative footage ? Kelly / Pexels</span></figcaption>
           </figure>
         </div>
         <div className="shell academy-pathways" aria-label="Makabongwe pathways">

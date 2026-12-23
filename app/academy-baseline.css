@@ -42,7 +42,7 @@
 .academy-secondary:hover { color:#f3c360; }
 .academy-location { color:#d3e3d5; margin-top:30px!important; font-size:12px; line-height:1.5; }
 .academy-hero-image { margin:0; position:relative; min-width:0; }
-.academy-hero-image img { display:block; width:100%; height:clamp(410px,37vw,570px); object-fit:cover; object-position:62% center; background:#234c36; }
+.academy-hero-image img, .academy-hero-image video { display:block; width:100%; height:clamp(410px,37vw,570px); object-fit:cover; object-position:62% center; background:#234c36; }
 .academy-hero-image figcaption { display:flex; justify-content:space-between; gap:12px; color:#dce9de; line-height:1.5; font-size:12px; padding:13px 0 0; }
 .academy-hero-image figcaption span:first-child { color:#f3d494; font-weight:700; }
 .academy-pathways { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:clamp(45px,7vw,94px); border-top:1px solid #5e7b66; }
@@ -129,7 +129,7 @@
   .baseline-academy .shell { width:calc(100% - 44px); }
   .academy-hero-inner { grid-template-columns:minmax(0,1fr); gap:28px; }
   .academy-hero-copy { max-width:740px; padding:0; }
-  .academy-hero-image img { height:clamp(300px,56vw,510px); }
+  .academy-hero-image img, .academy-hero-image video { height:clamp(300px,56vw,510px); }
   .academy-pathways { margin-top:44px; }
   .academy-pathways a,.academy-pathways a + a { padding:22px 15px; gap:10px; }
   .academy-pathways a:first-child { padding-left:0; }
@@ -145,7 +145,7 @@
   .academy-kicker b { font-size:9px; }
   .academy-hero-copy h1 { font-size:clamp(38px,10.5vw,63px); line-height:1.04; margin-bottom:20px; }
   .academy-hero-image figcaption { flex-wrap:wrap; gap:3px 16px; }
-  .academy-hero-image img { height:clamp(250px,68vw,390px); }
+  .academy-hero-image img, .academy-hero-image video { height:clamp(250px,68vw,390px); }
   .academy-primary { width:100%; justify-content:space-between!important; }
   .academy-secondary { padding:0; min-height:44px; }
   .academy-actions { gap:7px 15px; margin-top:20px; }
@@ -175,3 +175,6 @@
 @media(prefers-reduced-motion:reduce) {
   .baseline-academy :is(*,*::before,*::after) { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
 }
+
+.academy-hero-image video { object-position:center; }
+.academy-hero-image video:focus-visible { outline:3px solid #f3d494; outline-offset:4px; }
