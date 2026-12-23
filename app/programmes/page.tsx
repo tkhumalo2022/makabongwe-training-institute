@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Arrow } from "../components/brand";
 import { PageHero } from "../components/page-hero";
 import { Qualifications } from "../components/qualifications";
+import { CourseFees } from "../components/course-fees";
 import {
   getAccreditedQualifications,
   getProgrammes,
@@ -36,8 +37,7 @@ export default async function ProgrammesPage() {
           <div>
             <h2>National certificates</h2>
             <p>
-              Entry requirements, locations, fees and funding depend on the
-              intake.
+              Entry requirements and funding depend on the intake.
             </p>
           </div>
           <Link href="/agriseta" className="text-link">
@@ -52,6 +52,7 @@ export default async function ProgrammesPage() {
           Ask about the next intake <Arrow />
         </Link>
       </section>
+      <CourseFees />
       <section className="feature" id="azibuye">
         <div className="shell feature-grid">
           <Image
@@ -68,9 +69,7 @@ export default async function ProgrammesPage() {
               families. It is separate from the national certificates.
             </p>
             <p>
-              The programme aims to reach 100 people in five groups of 20.
-              Participants get help with planning their business and managing
-              their flock after training.
+              Participants get help managing a flock and planning a poultry business after training.
             </p>
             <Link
               href="/contact?service=Azibuye%20Emasisweni#enquiry"

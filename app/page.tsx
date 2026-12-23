@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getAccreditedQualifications, getServices } from "./lib/cms";
 import { Arrow } from "./components/brand";
 import { Qualifications } from "./components/qualifications";
+import { CourseFees } from "./components/course-fees";
 
 export default async function Home() {
   const [qualifications, services] = await Promise.all([
@@ -11,48 +12,29 @@ export default async function Home() {
   ]);
   return (
     <main id="content">
-      <section className="home-hero">
-        <Image
-          unoptimized
-          src="/images/hero-agriculture.webp"
-          alt="A trainer and learners examining a plant in the field"
-          fill
-          fetchPriority="high"
-          loading="eager"
-        />
-        <div className="shell hero-copy">
-          <p className="location">
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="2.8" />
-            </svg>
-            Richards Bay, KwaZulu-Natal
-          </p>
-          <h1>
-            Learn to farm.
-            <br />
-            Build a livelihood.
-          </h1>
+      <section className="home-hero" aria-labelledby="main-heading">
+        <div className="hero-copy">
+          <h1 id="main-heading">Practical training for farmers.</h1>
           <p className="hero-intro">
-            Learn to grow crops, raise livestock and manage a farm through
-            practical training and mentorship.
+            Learn crop production, poultry and livestock farming with
+            Makabongwe Training Institute in Richards Bay.
           </p>
           <div className="hero-links">
             <Link href="#find-training" className="button">
-              Find a programme <Arrow />
-            </Link>
-            <Link href="/partners" className="text-link">
-              Training for groups
+              View courses and fees <Arrow />
             </Link>
           </div>
+        </div>
+        <div className="hero-photo">
+          <Image
+            unoptimized
+            src="/images/hero-agriculture.webp"
+            alt="A trainer and learners examining a plant in the field"
+            fill
+            sizes="(max-width: 760px) 100vw, 52vw"
+            fetchPriority="high"
+            loading="eager"
+          />
         </div>
       </section>
       <section
@@ -64,8 +46,7 @@ export default async function Home() {
           <div>
             <h2 id="certificates">National certificates</h2>
             <p>
-              Compare qualifications by NQF level. Contact us for intake dates,
-              fees and funding.
+              Compare 12-month agricultural qualifications by NQF level.
             </p>
           </div>
           <Link
@@ -93,6 +74,7 @@ export default async function Home() {
           Browse short courses and workshops <Arrow />
         </Link>
       </section>
+      <CourseFees />
       <section className="feature" aria-labelledby="azibuye-title">
         <div className="shell feature-grid">
           <Image
@@ -105,13 +87,8 @@ export default async function Home() {
           <div>
             <h2 id="azibuye-title">Azibuye Emasisweni</h2>
             <p>
-              Ten days of poultry training for unemployed young people and
-              families. Learn to care for a flock, track feed costs and plan a
-              small poultry business.
-            </p>
-            <p>
-              Mentors help participants put their plans into practice after
-              training.
+              Ten days of poultry training for young people and families,
+              with business planning and follow-up mentorship.
             </p>
             <Link href="/programmes#azibuye" className="text-link">
               See the ten-day course <Arrow />
@@ -123,14 +100,16 @@ export default async function Home() {
         <div>
           <h2>Training for your community</h2>
           <p>
-            Tell us where you want to run the training, how many people will
-            attend and what they need to learn.
+            We arrange agricultural training for schools, cooperatives and community groups.
           </p>
           <Link
             className="button"
             href="/contact?service=Partnership%20discussion#enquiry"
           >
             Request a proposal <Arrow />
+          </Link>
+          <Link className="text-link home-partner-link" href="/partners">
+            How group training works <Arrow />
           </Link>
         </div>
         <ul className="service-links">

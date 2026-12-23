@@ -8,9 +8,6 @@ import { Brand } from "./brand";
 const navigation = [
   ["Programmes", "/programmes"],
   ["Services", "/services"],
-  ["AgriSETA", "/agriseta"],
-  ["Partners", "/partners"],
-  ["About", "/about"],
   ["Contact", "/contact"],
 ];
 
@@ -78,20 +75,7 @@ export function SiteHeader() {
               {title}
             </Link>
           ))}
-          <Link
-            className="mobile-proposal"
-            href="/contact?service=Partnership%20discussion#enquiry"
-          >
-            Request a proposal
-          </Link>
         </nav>
-        <Link
-          className="button header-enrol"
-          aria-current={path === "/enrol" ? "page" : undefined}
-          href="/enrol"
-        >
-          Enrol
-        </Link>
       </div>
     </header>
   );

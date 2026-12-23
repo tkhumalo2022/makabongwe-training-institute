@@ -249,7 +249,14 @@ export function EnrolmentFlow({ names }: { names: Record<string, string> }) {
                         )}
                         <p className="course-dept">{c.department}</p>
                         <h2>{c.title}</h2>
-                        <p>{c.description}</p>
+                        <div className="course-card-lead">
+                          <p>{c.description}</p>
+                        <strong className="course-price">
+                          {c.priceCents + c.registrationFeeCents > 0
+                            ? money(c.priceCents + c.registrationFeeCents)
+                            : "Price to be confirmed"}
+                        </strong>
+                        </div>
                         <dl>
                           <div>
                             <dt>Duration</dt>
@@ -274,11 +281,6 @@ export function EnrolmentFlow({ names }: { names: Record<string, string> }) {
                             </dd>
                           </div>
                         </dl>
-                        <strong className="course-price">
-                          {c.priceCents + c.registrationFeeCents > 0
-                            ? money(c.priceCents + c.registrationFeeCents)
-                            : "Price to be confirmed"}
-                        </strong>
                         <button
                           className="button button-dark"
                           disabled={
