@@ -345,7 +345,7 @@ export function EnrolmentFlow({ names }: { names: Record<string, string> }) {
         {step === 2 && (
           <div className="enrol-panel">
             <h2>Your details</h2>
-            <p>Fields marked * are required.</p>
+            <p>Fields marked * are required. Read our <Link href="/privacy" target="_blank" rel="noreferrer">privacy notice</Link> before entering personal information. If you are under 18, ask your parent or guardian to <Link href="/contact#enquiry">contact admissions</Link> before applying.</p>
             <div className="form-grid">
               {[
                 ["firstName", "First name *"],
@@ -422,7 +422,7 @@ export function EnrolmentFlow({ names }: { names: Record<string, string> }) {
                 onChange={(e) => update("acceptedPolicies", e.target.checked)}
               />
               <span>
-                I accept the terms, privacy notice and refund policy. *
+                I have read the <Link href="/privacy" target="_blank" rel="noreferrer">privacy notice</Link> and <Link href="/payment-information" target="_blank" rel="noreferrer">payment information</Link>, and agree to the applicable programme conditions confirmed with admissions. *
               </span>
             </label>
             {errors.acceptedPolicies && (

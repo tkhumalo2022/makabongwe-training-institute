@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EnrolmentFlow } from "./enrolment-flow";
 export const metadata: Metadata = {
   title: "Enrol",
+  robots: { index: false, follow: false },
   description:
     "Select a Makabongwe course, submit your enrolment and pay securely with Paystack.",
 };

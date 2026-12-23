@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 
 type CheckoutFormProps = {
@@ -44,6 +45,7 @@ export function CheckoutForm({ programme, amount }: CheckoutFormProps) {
 
   return (
     <form className="enquiry-form" onSubmit={handleSubmit}>
+      <p>Read the <Link href="/privacy" target="_blank" rel="noreferrer">privacy notice</Link> and <Link href="/payment-information" target="_blank" rel="noreferrer">payment information</Link>.</p>
       <div className="form-grid">
         <label>
           Full name

@@ -368,3 +368,23 @@ body { font-style: normal; }
   .brand { font-size: 1.44rem; }
   #content .home-hero h1 { font-size: 2.72rem; }
 }
+
+/* Policies and discreet first-visit notice */
+.policy-page { max-width: 910px; }
+.policy-page > section { margin-top: clamp(32px, 4vw, 56px); }
+#content .policy-page h2 { font-size: clamp(1.75rem, 3vw, 2.45rem); }
+.policy-page a, .privacy-form-note a, .policy a, .enquiry-form p a, .enrol-panel p a { color:var(--forest); text-decoration:underline; text-underline-offset:3px; }
+.policy-details { display:grid; gap:16px; margin:22px 0; }
+.policy-details > div { border-bottom:1px solid var(--line); padding:0 0 14px; }
+.policy-details dt { font-weight:650; }
+.policy-details dd { margin-top:5px; color:var(--muted); }
+.policy-date { margin-top:32px; font-size:.9rem; }
+.policy-footer { display:flex; gap:14px 28px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.policy-footer nav { display:flex; gap:8px 18px; flex-wrap:wrap; }
+.policy-footer a { text-decoration:underline; text-underline-offset:4px; min-height:44px; display:inline-flex; align-items:center; }
+.cookie-notice { position:fixed; z-index:30; inset:auto 20px 20px auto; width:min(560px, calc(100% - 40px)); padding:20px; background:white; border:1px solid var(--line); box-shadow:0 8px 24px #113d2b22; display:flex; align-items:center; gap:16px; }
+.cookie-notice strong { font-size:1.1rem; }
+.cookie-notice p { color:var(--muted); line-height:1.4; font-size:.96rem; margin-top:5px; }
+.cookie-notice a { text-decoration:underline; color:var(--forest); }
+.cookie-notice button { flex:none; }
+@media(max-width:560px) { .cookie-notice { display:grid; gap:10px; inset:auto 12px 12px; width:auto; padding:14px; } .cookie-notice .button { justify-self:start; min-height:44px; padding:8px 14px; } }

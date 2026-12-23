@@ -22,7 +22,7 @@ export function validateApplicant(value: unknown): { ok: true; applicant: Applic
   for (const field of fields) if (typeof body[field] !== "string" || !body[field].trim()) errors[field] = "This field is required.";
   if (typeof body.email === "string" && !emailPattern.test(body.email.trim())) errors.email = "Enter a valid email address.";
   if (typeof body.phone === "string" && !phonePattern.test(body.phone.replace(/[\s()-]/g, ""))) errors.phone = "Enter a valid South African phone number.";
-  if (body.acceptedPolicies !== true) errors.acceptedPolicies = "Accept the terms, privacy notice and refund policy.";
+  if (body.acceptedPolicies !== true) errors.acceptedPolicies = "Read the privacy notice and payment information, and confirm the programme conditions.";
   if (Object.keys(errors).length) return { ok: false, errors };
   const text = (name: string, max: number) => String(body[name] ?? "").trim().slice(0, max);
   return { ok: true, applicant: {
