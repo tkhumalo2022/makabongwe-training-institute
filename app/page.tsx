@@ -8,89 +8,87 @@ export default async function Home() {
   ]);
 
   return (
-    <main className="home-editorial">
-      <section className="home-hero">
-        <div className="shell hero-grid">
-          <div className="hero-copy">
-            <p className="hero-kicker">Richards Bay · KwaZulu-Natal</p>
-            <h1>Learn to farm.<br />Build a livelihood.</h1>
-            <p className="hero-intro">Practical agricultural training, enterprise development and mentorship for young people, farmers and communities.</p>
-            <div className="button-row">
-              <Link href="/programmes" className="button">Explore our programmes <span>→</span></Link>
-              <Link href="/contact#enquiry" className="hero-contact">Talk to our team <span>↗</span></Link>
+    <main className="baseline-academy">
+      <section className="academy-hero" aria-labelledby="academy-title">
+        <div className="shell academy-hero-inner">
+          <div className="academy-hero-copy">
+            <p className="academy-kicker"><span aria-hidden="true" /> Agricultural training institute</p>
+            <h1 id="academy-title">Learn to farm.<br /><em>Build a livelihood.</em></h1>
+            <p>Whether you are starting with your first seedling or building a farming enterprise, we help you learn practical skills and take your next step close to home.</p>
+            <div className="academy-actions">
+              <Link href="/enrol" className="button academy-primary">Explore enrolment <span aria-hidden="true">&#8599;</span></Link>
+              <Link href="/programmes" className="academy-secondary">Explore programmes <span aria-hidden="true">&#8594;</span></Link>
             </div>
+            <p className="academy-location">Richards Bay, KwaZulu-Natal</p>
           </div>
-          <div className="hero-visual">
-            <img src="/images/hero-agriculture.webp" alt="Agricultural trainees learning practical crop production with a mentor" fetchPriority="high" />
-            <p className="hero-caption"><span>Our approach</span> Learn by doing, build a plan, then keep moving with mentorship.</p>
-          </div>
+          <figure className="academy-hero-image">
+            <video aria-label="Hands planting seedlings in fertile soil" aria-describedby="academy-film-caption" controls muted playsInline preload="none" poster="/images/hands-planting-seedlings.jpg" width={1280} height={720}>
+              <source src="/videos/hands-planting-seedlings.mp4" type="video/mp4" />
+              Your browser does not support video playback. The film shows hands planting young seedlings in soil.
+            </video>
+            <figcaption id="academy-film-caption"><span>Practical skills start here</span><span>16-second illustrative footage ? Kelly / Pexels</span></figcaption>
+          </figure>
         </div>
-        <div className="shell hero-grounding" aria-label="Makabongwe at a glance">
-          <p><strong>Richards Bay, KwaZulu-Natal</strong><span>Locally rooted agricultural development</span></p>
-          <p><strong>Training + application</strong><span>Practical learning connected to real production</span></p>
-          <p><strong>Support after class</strong><span>Enterprise guidance, mentorship and monitoring</span></p>
-        </div>
-      </section>
-
-      <section className="accreditation-strip" id="accreditation-partner" aria-labelledby="accreditation-title">
-        <div className="shell accreditation-strip-grid">
-          <Link className="partner-logo-card" href="/agriseta" aria-label="View Makabongwe's AgriSETA accreditation">
-            <img src="/images/agriseta-logo.png" alt="AgriSETA logo" />
-          </Link>
-          <div>
-            <p className="eyebrow dark"><span />Accredited agricultural learning</p>
-            <h2 id="accreditation-title">Five qualifications. Accredited through June 2028.</h2>
-          </div>
-          <div className="accreditation-summary">
-            <p>Our approved scope covers animal production, plant production, poultry production and horticulture. Each national certificate programme runs for 12 months.</p>
-            <Link href="/agriseta" className="text-link">See our accreditation and courses <span>→</span></Link>
-          </div>
+        <div className="shell academy-pathways" aria-label="Makabongwe pathways">
+          <Link href="/programmes"><span>01</span><div><strong>Find a qualification</strong><small>Accredited agricultural learning</small></div><span aria-hidden="true">&#8599;</span></Link>
+          <Link href="/services"><span>02</span><div><strong>Develop an enterprise</strong><small>Practical training and support</small></div><span aria-hidden="true">&#8599;</span></Link>
+          <Link href="/partners"><span>03</span><div><strong>Become a partner</strong><small>Institution and community programmes</small></div><span aria-hidden="true">&#8599;</span></Link>
         </div>
       </section>
 
-      <section className="section intro-section">
-        <div className="shell split-heading">
-          <div><p className="eyebrow dark"><span />What we do</p><h2>People need more than a certificate. They need a way forward.</h2></div>
-          <div><p>That is why our work does not stop when a class ends. We connect learning to production, business habits, mentorship and the practical next steps that help people keep going.</p><Link href="/about" className="text-link">Get to know Makabongwe <span>→</span></Link></div>
+      <section className="academy-accreditation" id="accreditation-partner" aria-labelledby="accreditation-title">
+        <div className="shell academy-accreditation-grid">
+          <Link className="academy-accreditation-logo" href="/agriseta" aria-label="View Makabongwe's AgriSETA accreditation"><img src="/images/agriseta-logo.png" alt="AgriSETA logo" /></Link>
+          <div><p className="academy-label">Accredited agricultural learning</p><h2 id="accreditation-title">Five qualifications.<br />Accredited through June 2028.</h2><p>Our approved scope covers animal production, plant production, poultry production and horticulture. Each national certificate programme runs for 12 months.</p></div>
+          <div className="academy-accreditation-action"><strong>12</strong><span>Months per national certificate</span><Link href="/agriseta" className="academy-link">See accreditation and courses <span aria-hidden="true">&#8599;</span></Link></div>
         </div>
       </section>
 
-      <section className="section services-preview">
+      <section className="academy-intro section">
+        <div className="shell academy-section-heading">
+          <div><p className="academy-label">Our approach</p><h2>Beyond the classroom.<br />Into the field.</h2></div>
+          <div><p>People need more than a certificate. They need a way forward. We connect learning to production, business habits, mentorship and the practical next steps that help people keep going.</p><Link href="/about" className="academy-link">Get to know Makabongwe <span aria-hidden="true">&#8599;</span></Link></div>
+        </div>
+      </section>
+
+      <section className="academy-services section">
         <div className="shell">
-          <div className="section-heading"><div><p className="eyebrow dark"><span />Our service pillars</p><h2>Training that leads to practical outcomes.</h2></div><Link href="/services" className="button button-dark">View all services <span>→</span></Link></div>
-          <div className="service-grid">
+          <div className="academy-section-heading"><div><p className="academy-label">Our service pillars</p><h2>Build skills for<br />real outcomes.</h2></div><div><p>From agricultural training and food gardens to enterprise incubation and programme implementation.</p><Link href="/services" className="academy-link">All services <span aria-hidden="true">&#8599;</span></Link></div></div>
+          <div className="academy-service-list">
             {services.map((service) => (
-              <Link className="service-card" href="/services" key={service.number}>
-                <span className="card-number">{service.number}</span><h3>{service.title}</h3><p>{service.summary}</p><span className="card-arrow">↗</span>
+              <Link href="/services" key={service.number} className="academy-service">
+                <span className="academy-index">{service.number}</span><h3>{service.title}</h3><p>{service.summary}</p><span aria-hidden="true" className="academy-arrow">&#8599;</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="feature-band">
-        <div className="feature-image"><img src="/images/poultry-programme.webp" alt="Emerging poultry farmer working with a healthy flock" loading="lazy" /></div>
-        <div className="feature-copy">
-          <p className="eyebrow"><span />Flagship programme</p>
-          <h2>Azibuye Emasisweni</h2>
-          <p className="feature-lead">A structured poultry enterprise-development programme for 100 unemployed youth and families.</p>
-          <p>Five cohorts of 20 beneficiaries move through practical training, enterprise preparation, starter support and post-training mentorship.</p>
-          <div className="mini-stats"><div><strong>5</strong><span>Cohorts</span></div><div><strong>20</strong><span>People each</span></div><div><strong>10</strong><span>Training days</span></div></div>
-          <Link href="/programmes#azibuye" className="button">Explore the programme <span>→</span></Link>
+      <section className="academy-flagship" aria-label="Flagship programme">
+        <div className="shell academy-flagship-grid">
+          <figure className="academy-flagship-image"><img src="/images/poultry-programme.webp" alt="Emerging poultry farmer working with a healthy flock" loading="lazy" /><figcaption>02 / Poultry enterprise development</figcaption></figure>
+          <div className="academy-flagship-copy">
+            <p className="academy-label">Flagship programme</p>
+            <h2>Azibuye<br />Emasisweni</h2>
+            <p className="academy-feature-lead">A structured poultry enterprise-development programme for 100 unemployed youth and families.</p>
+            <p>Five cohorts of 20 beneficiaries move through practical training, enterprise preparation, starter support and post-training mentorship.</p>
+            <dl className="academy-stats"><div><dt>5</dt><dd>Cohorts</dd></div><div><dt>20</dt><dd>People each</dd></div><div><dt>10</dt><dd>Training days</dd></div></dl>
+            <Link href="/programmes#azibuye" className="button academy-primary">Explore the programme <span aria-hidden="true">&#8599;</span></Link>
+          </div>
         </div>
       </section>
 
-      <section className="section journey-section">
+      <section className="academy-journey section">
         <div className="shell">
-          <div className="split-heading"><div><p className="eyebrow dark"><span />How we deliver</p><h2>Seven stages, from planning to progress.</h2></div><p>Every engagement is shaped around the client, the beneficiary and the outcome—not a one-size-fits-all classroom schedule.</p></div>
-          <div className="journey-grid">{deliverySteps.map(([title, text], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+          <div className="academy-section-heading"><div><p className="academy-label">How we deliver</p><h2>From planning<br />to progress.</h2></div><p>Every engagement is shaped around the client, the beneficiary and the outcome. Our delivery model follows seven stages from planning to progress.</p></div>
+          <div className="academy-journey-list">{deliverySteps.map(([title, text], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
         </div>
       </section>
 
-      <section className="partner-cta">
-        <div className="shell partner-cta-grid">
-          <div><p className="eyebrow"><span />Work with Makabongwe</p><h2>Let&apos;s build practical agricultural opportunity together.</h2></div>
-          <div><p>We welcome municipalities, government departments, companies, CSI programmes, schools, NGOs, churches, cooperatives and development partners.</p><div className="button-row"><Link href="/contact#enquiry" className="button">Request a proposal <span>↗</span></Link><a className="button button-outline" href="tel:+27812148384">Call 081 214 8384</a></div></div>
+      <section className="academy-partners">
+        <div className="shell academy-section-heading">
+          <div><p className="academy-label">Work with Makabongwe</p><h2>Practical opportunity<br />starts here.</h2></div>
+          <div><p>We welcome municipalities, government departments, companies, CSI programmes, schools, NGOs, churches, cooperatives and development partners.</p><div className="academy-actions"><Link href="/contact#enquiry" className="button academy-primary">Request a proposal <span aria-hidden="true">&#8599;</span></Link><a className="academy-secondary" href="tel:+27812148384">Call 081 214 8384</a></div></div>
         </div>
       </section>
     </main>
