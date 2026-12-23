@@ -117,7 +117,7 @@ create table if not exists public.mti_email_outbox (
   student_number text not null references public.mti_students(student_number) on delete restrict,
   course_id bigint references public.mti_courses(id) on delete set null,
   recipient text not null,
-  kind text not null check(kind in ('welcome','course-enrolment','announcement','login-code')),
+  kind text not null check(kind in ('welcome','course-enrolment','announcement','login-code','staff-alert')),
   subject text not null,
   body text not null,
   state text not null default 'queued' check(state in ('queued','sent','failed')),

@@ -64,7 +64,9 @@ export default function InstitutePanel({view}:{view:View}){
       await fetchData(showCodes);
       const delivery=result.delivery as {state?:string}|undefined;
       const description=delivery?.state==="sent"?" Email sent.":delivery?.state==="queued"?" Email added to preview outbox; not sent.":"";
-      setNotice("Saved successfully."+description);
+      const staff=result.staffDelivery as {state?:string}|undefined;
+      const staffDescription=staff?.state==="sent"?" Staff alert sent.":staff?.state==="queued"?" Staff alert queued, not sent.":staff?.state==="failed"?" Staff alert failed; check communications.":"";
+      setNotice("Saved successfully."+description+staffDescription);
       return true;
     }catch(e){setError(e instanceof Error?e.message:"Unable to save.");return false;}
     finally{setPending(false);}
@@ -107,7 +109,7 @@ export default function InstitutePanel({view}:{view:View}){
       </div>
       <div className="mk-panel mk-new-student">
         <div className="mk-panel-heading"><div><span>ADMISSIONS</span><h2>Register a student</h2></div></div>
-        <p className="mk-institute-helper">A unique MTI student number is generated automatically. Welcome email enters the preview queue.</p>
+        <p className="mk-institute-helper">A unique MTI student number is generated automatically. A welcome email and, when configured, a staff alert enter the outbox. Provide the learner with our <Link href="/privacy" target="_blank" rel="noreferrer">privacy notice</Link> before registering them.</p>
         <form onSubmit={async e=>{e.preventDefault();if(await action({action:"registerStudent",fullName:name,email,courseId:Number(assignCourse)})){setName("");setEmail("");}}} className="mk-institute-form">
           <label>Full name<input className="mk-institute-input" required minLength={3} maxLength={160} value={name} onChange={e=>setName(e.target.value)} placeholder="Student's legal full name" /></label>
           <label>Email address<input className="mk-institute-input" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="student@example.com" /></label>
@@ -189,7 +191,7 @@ export default function InstitutePanel({view}:{view:View}){
       </div>
     </div> : <div className="mk-panel mk-communication-panel">
       <div className="mk-panel-heading"><div><span>STUDENT CORRESPONDENCE</span><h2>Email notification outbox</h2></div></div>
-      <p className="mk-institute-helper">Welcome messages, new-course confirmations and announcements are recorded here. Queued does not mean delivered.</p>
+      <p className="mk-institute-helper">Welcome messages, new-course confirmations, staff registration alerts and announcements are recorded here. Queued does not mean delivered.</p>
       <div className="mk-mail-state">Delivery provider: <strong>{data.emailDeliveryReady?"Configured":"Preview only — emails not sent"}</strong></div>
       <div className="mk-table-scroll"><table className="mk-record-table"><thead><tr><th>Recipient</th><th>Subject</th><th>Type</th><th>Delivery</th></tr></thead><tbody>
         {data.outbox.length?data.outbox.map(m=><tr key={m.id}><td>{m.recipient}</td><td>{m.subject}</td><td>{m.kind}</td><td><span className="mk-record-status">{m.state}</span></td></tr>):<tr><td colSpan={4}>No messages queued.</td></tr>}

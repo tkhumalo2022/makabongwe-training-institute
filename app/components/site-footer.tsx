@@ -28,7 +28,7 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <p>© 2026 Makabongwe Project (Pty) Ltd. All rights reserved.</p>
-        <p>Practical skills. Sustainable enterprises.</p>
+        <nav aria-label="Policies" className="policy-links"><Link href="/privacy">Privacy</Link><Link href="/cookies">Cookies</Link><Link href="/payment-information">Payment information</Link></nav>
       </div>
     </footer>
   );

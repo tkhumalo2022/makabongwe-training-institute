@@ -182,7 +182,7 @@ export default function AdminClient() {
               {error && <p className="mk-alert" role="alert">{error}</p>}
               <button className="mk-primary" type="submit" disabled={working || configured !== true}>{working?"Signing in…":"Open dashboard"} <span aria-hidden="true">↗</span></button>
               {configured === null && <button type="button" className="mk-secondary" onClick={() => {setError(""); setChecking(true); setSessionRetry(value => value + 1);}}>Retry connection</button>}
-              <p className="mk-muted">Authorised staff only. This dashboard is not part of the public website.</p>
+              <p className="mk-muted">Authorised staff only. This dashboard is not part of the public website. See the <Link href="/privacy">privacy notice</Link> and <Link href="/cookies">cookie policy</Link>.</p>
               <Link href="/">← Back to website</Link>
             </form>
           </div>

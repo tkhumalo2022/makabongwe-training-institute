@@ -106,7 +106,7 @@ export default function StudentPortal({slug}:{slug?:string}){
               <button disabled={busy} className="mti-student-primary" type="submit">{busy?"Verifying…":"Open my courses"}</button>
               <button className="mti-student-text-button" type="button" onClick={()=>{setStage("identify");setError("");setInfo("");}}>Change student details</button>
             </form>}
-            <div className="mti-student-footnote">Only registered students can access their courses. Codes expire after ten minutes.</div>
+            <div className="mti-student-footnote">Only registered students can access their courses. Codes expire after ten minutes. <Link href="/privacy">Privacy notice</Link> · <Link href="/cookies">Cookie policy</Link>.</div>
           </div>:<div className="mti-student-panel">
             <div className="mti-student-welcome"><p className="mti-student-kicker">SIGNED IN AS {me.student.studentNumber}</p><h2>Welcome back, {me.student.fullName}.</h2><p>{me.student.email}</p></div>
             {slug?space?<div className="mti-student-course">

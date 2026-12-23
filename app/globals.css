@@ -594,3 +594,21 @@ main:has(.home-hero) :is(a,button,input,select,textarea):focus-visible{
   scroll-behavior:auto!important;
  }
 }
+
+/* Privacy notices on the protected review branch and public routes. */
+.policy-page.shell { max-width: 910px; }
+.policy-page > section { margin-top: 40px; }
+.policy-page h1 { font-size: clamp(2.5rem,5vw,4rem); }
+.policy-page h2 { font-size: clamp(1.6rem,3vw,2.4rem); }
+.policy-page p { margin: 14px 0; line-height: 1.65; }
+.policy-page a, .cookie-notice a, .policy-links a { text-decoration: underline; text-underline-offset: 3px; }
+.policy-details { display:grid; gap:16px; margin:22px 0; }
+.policy-details dt { font-weight:650; }
+.policy-details dd { margin-top:5px; }
+.policy-details > div { border-bottom:1px solid #cddacf; padding-bottom:14px; }
+.policy-links { display:flex; gap:16px; flex-wrap:wrap; }
+.policy-date { font-size:.9rem; }
+.cookie-notice { position:fixed; z-index:100; inset:auto 20px 20px auto; width:min(560px,calc(100% - 40px)); padding:18px; background:white; color:#172c24; border:1px solid #cddacf; box-shadow:0 8px 24px #113d2b22; display:flex; align-items:center; gap:14px; }
+.cookie-notice p { margin:6px 0 0; font-size:.95rem; line-height:1.4; }
+.cookie-notice button,.policy-page button { background:#15583b;color:white;padding:11px 17px;border-radius:4px;min-height:44px;flex:none; }
+@media(max-width:560px){.cookie-notice{display:grid;inset:auto 12px 12px;width:auto;gap:10px}.cookie-notice button{justify-self:start}}

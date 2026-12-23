@@ -29,8 +29,11 @@ export async function POST(request:Request){
   try{
     if(action==="registerStudent"){
       const result=await registerStudent(data);
-      const delivery=await deliverStudentEmail(result.notification);
-      return noStore(Response.json({student:result.student,delivery}, {status:201}));
+      const [delivery,staffDelivery]=await Promise.all([
+        deliverStudentEmail(result.notification),
+        result.staffNotification ? deliverStudentEmail(result.staffNotification) : Promise.resolve(null),
+      ]);
+      return noStore(Response.json({student:result.student,delivery,staffDelivery}, {status:201}));
     }
     if(action==="enrolStudent"){
       const result=await enrolStudent(data);
