@@ -2,6 +2,7 @@ import "server-only";
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { registrationStaffRecipient, staffRegistrationSubject, staffRegistrationBody } from "./staff-registration-mail";
 import { listManagedProgrammes } from "./admin-programmes";
 
 export type Student = { studentNumber: string; fullName: string; email: string; status: "active" | "suspended"; createdAt: string };
@@ -9,7 +10,7 @@ export type Membership = {studentNumber: string; courseId: number; status: "enro
 export type Module = {id: string; courseId: number; title: string; summary: string; content: string; order: number; published: boolean; createdAt: string};
 export type Announcement = {id: string; courseId: number; title: string; body: string; published: boolean; createdAt: string};
 export type Resource = {id: string; courseId: number; moduleId: string | null; title: string; url: string; published: boolean; createdAt: string};
-export type OutboxItem = {id: string; studentNumber: string; courseId: number | null; recipient: string; kind: "welcome"|"course-enrolment"|"announcement"|"login-code"; subject: string; body: string; state: "queued"|"sent"|"failed"; createdAt: string; sentAt?: string; providerMessageId?: string; error?: string};
+export type OutboxItem = {id: string; studentNumber: string; courseId: number | null; recipient: string; kind: "welcome"|"course-enrolment"|"announcement"|"login-code"|"staff-alert"; subject: string; body: string; state: "queued"|"sent"|"failed"; createdAt: string; sentAt?: string; providerMessageId?: string; error?: string};
 type LoginChallenge = {studentNumber: string; codeHash: string; expiresAt: number; attempts: number};
 type Store = {nextNumber: number; students: Student[]; memberships: Membership[]; modules: Module[]; announcements: Announcement[]; resources: Resource[]; outbox: OutboxItem[]; challenges: LoginChallenge[]};
 type Course = {id:number;slug:string;title:string;description:string};
@@ -48,8 +49,8 @@ async function validCourse(courseId:unknown):Promise<Course>{
   if(!course)throw new Error("Course not found.");
   return course;
 }
-function queue(s:Store,student:Student,courseId:number|null,kind:OutboxItem["kind"],subject:string,body:string){
-  const item:OutboxItem={id:randomUUID(),studentNumber:student.studentNumber,courseId,recipient:student.email,kind,subject,body,state:"queued",createdAt:new Date().toISOString()};
+function queue(s:Store,student:Student,courseId:number|null,kind:OutboxItem["kind"],subject:string,body:string,recipient=student.email){
+  const item:OutboxItem={id:randomUUID(),studentNumber:student.studentNumber,courseId,recipient,kind,subject,body,state:"queued",createdAt:new Date().toISOString()};
   s.outbox.push(item);
   return item;
 }
@@ -76,7 +77,11 @@ export async function registerStudent(input:unknown){
     s.memberships.push({studentNumber:number,courseId:course.id,status:"enrolled",enrolledAt:new Date().toISOString()});
     const notification=queue(s,student,course.id,"welcome","Welcome to Makabongwe Training Institute",
       "Dear "+fullName+",\n\nYour student number is "+number+".\nYou are enrolled for "+course.title+".\nVisit the student portal and request a one-time sign-in code with this number and email address.\n\nMakabongwe Training Institute");
-    return {student,notification};
+    const staffEmail=registrationStaffRecipient();
+    const staffNotification=staffEmail
+      ? queue(s,student,course.id,"staff-alert",staffRegistrationSubject,staffRegistrationBody,staffEmail)
+      : null;
+    return {student,notification,staffNotification};
   });
 }
 export async function enrolStudent(input:unknown){

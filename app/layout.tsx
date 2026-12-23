@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import "./mobile.css";
 import "./mobile-header-fix.css";
+import { CookieNotice } from "./components/cookie-notice";
 import { SiteChrome } from "./components/site-chrome";
 
 const geistSans = Geist({
@@ -67,6 +68,7 @@ export default function RootLayout({
         <SiteChrome placement="header" />
         {children}
         <SiteChrome placement="footer" />
+        <CookieNotice />
       </body>
     </html>
   );

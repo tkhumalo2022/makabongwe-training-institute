@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
+import { registrationStaffRecipient, staffRegistrationSubject, staffRegistrationBody } from "./staff-registration-mail";
 import { neon } from "@neondatabase/serverless";
 import type { Student, Membership, Module, Announcement, Resource, OutboxItem } from "./institute-store";
 
@@ -88,6 +89,7 @@ export async function registerStudent(input:unknown){
   const name=required(v.fullName,"Full name",3,160),email=validEmail(v.email),selected=await chosenCourse(v.courseId);
   const intro="Dear "+name+",\n\nYour student number is ";
   const ending=".\nYou are enrolled for "+selected.title+".\nRequest a one-time sign-in code using this number and your registered email.\n\nMakabongwe Training Institute";
+  const staffEmail=registrationStaffRecipient();
   const sql=[
     "WITH selected_course AS (SELECT id FROM public.mti_courses WHERE id=$1 AND status<>'archived'),",
     "student AS (INSERT INTO public.mti_students(full_name,email) SELECT $2,$3 FROM selected_course",
@@ -96,22 +98,27 @@ export async function registerStudent(input:unknown){
     " SELECT student.student_number,selected_course.id FROM student CROSS JOIN selected_course RETURNING student_number),",
     "notice AS (INSERT INTO public.mti_email_outbox(student_number,course_id,recipient,kind,subject,body)",
     " SELECT student.student_number,$1,$3,'welcome','Welcome to Makabongwe Training Institute',",
-    " $4 || student.student_number || $5 FROM student JOIN enrol USING(student_number) RETURNING id)",
-    "SELECT student.student_number,notice.id AS message_id FROM student CROSS JOIN notice"
+    " $4 || student.student_number || $5 FROM student JOIN enrol USING(student_number) RETURNING id),",
+    "staff_notice AS (INSERT INTO public.mti_email_outbox(student_number,course_id,recipient,kind,subject,body)",
+    " SELECT student.student_number,$1,$6,'staff-alert',$7,$8 FROM student JOIN enrol USING(student_number)",
+    " WHERE $6::text IS NOT NULL RETURNING id)",
+    "SELECT student.student_number,notice.id AS message_id, staff_notice.id AS staff_message_id",
+    " FROM student CROSS JOIN notice LEFT JOIN staff_notice ON true"
   ].join(" ");
   let created:Row[];
-  try {created=await query<Row>(sql,[selected.id,name,email,intro,ending]);}
+  try {created=await query<Row>(sql,[selected.id,name,email,intro,ending,staffEmail,staffRegistrationSubject,staffRegistrationBody]);}
   catch(e){
     if(e instanceof Error && /unique|duplicate|23505|mti_students_email_ci/i.test(e.message))
       throw new Error("This email is already registered. Enrol the existing student instead.");
     throw e;
   }
   if(!created.length)throw new Error("Selected course is no longer available.");
-  const [students,notices]=await Promise.all([
+  const [students,notices,staffNotices]=await Promise.all([
     query<Row>("SELECT student_number,full_name,email,status,created_at FROM public.mti_students WHERE student_number=$1",[String(created[0].student_number)]),
-    query<Row>("SELECT * FROM public.mti_email_outbox WHERE id=$1",[String(created[0].message_id)])
+    query<Row>("SELECT * FROM public.mti_email_outbox WHERE id=$1",[String(created[0].message_id)]),
+    created[0].staff_message_id ? query<Row>("SELECT * FROM public.mti_email_outbox WHERE id=$1",[String(created[0].staff_message_id)]) : Promise.resolve([])
   ]);
-  return {student:person(students[0]),notification:mail(notices[0])};
+  return {student:person(students[0]),notification:mail(notices[0]),staffNotification:staffNotices[0] ? mail(staffNotices[0]) : null};
 }
 export async function enrolStudent(input:unknown){
   const v=(input&&typeof input==="object"?input:{}) as Record<string,unknown>;
