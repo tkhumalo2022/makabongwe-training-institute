@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Source_Sans_3, Newsreader } from "next/font/google";
 import "./globals.css";
 
+import { CookieNotice } from "./components/cookie-notice";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 
@@ -73,6 +74,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
+        <CookieNotice />
       </body>
     </html>
   );

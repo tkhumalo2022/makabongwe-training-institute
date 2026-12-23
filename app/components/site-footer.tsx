@@ -37,9 +37,14 @@ export function SiteFooter() {
           <Link href="/contact#enquiry">Send an enquiry</Link>
         </div>
       </div>
-      <p className="shell footer-bottom">
-        © {new Date().getFullYear()} Makabongwe Project (Pty) Ltd.
-      </p>
+      <div className="shell footer-bottom policy-footer">
+        <span>© {new Date().getFullYear()} Makabongwe Project (Pty) Ltd.</span>
+        <nav aria-label="Policies">
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/cookies">Cookies</Link>
+          <Link href="/payment-information">Payment information</Link>
+        </nav>
+      </div>
     </footer>
   );
 }

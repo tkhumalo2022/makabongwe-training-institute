@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PaymentResult } from "./payment-result";
+export const metadata: Metadata = { robots: { index: false, follow: false }, referrer: "no-referrer" };
 export default function CallbackPage() {
   return (
     <main id="content">

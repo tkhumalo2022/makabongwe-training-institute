@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 const services = [
@@ -226,6 +227,7 @@ export function EnquiryForm() {
           autoComplete="new-password"
         />
       </label>
+      <p className="privacy-form-note">We use your details to respond to your enquiry. See the <Link href="/privacy" target="_blank" rel="noreferrer">privacy notice</Link>.</p>
       <button className="button" type="submit" disabled={isSending}>
         {isSending ? "Sending..." : "Send enquiry"}
       </button>

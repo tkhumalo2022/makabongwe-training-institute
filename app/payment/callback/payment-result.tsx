@@ -6,7 +6,6 @@ type Result = {
   status: string;
   message?: string;
   reference?: string;
-  applicantName?: string;
   courseTitle?: string;
   amount?: number;
 };
@@ -27,8 +26,8 @@ export function PaymentResult() {
         setResult(await r.json());
       } catch {
         setResult({
-          status: "failed",
-          message: "We could not verify this payment.",
+          status: "error",
+          message: "We could not verify this payment. Retry the existing reference before paying again.",
         });
       } finally {
         setLoading(false);
@@ -52,7 +51,7 @@ export function PaymentResult() {
     return (
       <div className="result-card success">
         <p className="programme-label">Payment confirmed</p>
-        <h1>Thank you, {result.applicantName}.</h1>
+        <h1>Thank you for your payment.</h1>
         <p>
           Your enrolment for <strong>{result.courseTitle}</strong> has been
           received.
@@ -82,7 +81,7 @@ export function PaymentResult() {
         </Link>
       </div>
     );
-  const pending = result?.status === "pending";
+  const pending = result?.status === "pending" || result?.status === "error";
   return (
     <div className="result-card">
       <h1>
